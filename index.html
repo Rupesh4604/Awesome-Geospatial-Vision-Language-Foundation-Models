@@ -1491,7 +1491,7 @@
 </section>
 
 <section id="bench" class="tab">
-  <div class="tab-head"><h2>Benchmarks</h2><p>Scores as reported in each paper. Eval tooling: <a href="https://github.com/ServiceNow/geo-bench" target="_blank">GEO-Bench</a> · <a href="https://github.com/VMarsocci/pangaea-bench" target="_blank">PANGAEA</a> · <a href="https://github.com/torchgeo/terratorch" target="_blank">TerraTorch</a> · <a href="https://github.com/The-AI-Alliance/GEO-Bench-VLM" target="_blank">GEOBench-VLM</a> · <a href="https://github.com/open-compass/VLMEvalKit" target="_blank">VLMEvalKit</a> · <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank">lmms-eval</a>.</p></div>
+  <div class="tab-head"><h2>Benchmarks</h2><p>Paper, code, dataset and leaderboard links for each benchmark. For an up-to-date ranking of geospatial foundation models across GEO-Bench and TorchGeo datasets, see the <a href="https://research.taylorgeospatial.org/satml-leaderboard/#/leaderboard" target="_blank" rel="noopener">SatML leaderboard</a> (Taylor Geospatial and Microsoft AI for Good Lab). Eval tooling: <a href="https://github.com/ServiceNow/geo-bench" target="_blank">GEO-Bench</a> · <a href="https://github.com/VMarsocci/pangaea-bench" target="_blank">PANGAEA</a> · <a href="https://github.com/torchgeo/terratorch" target="_blank">TerraTorch</a> · <a href="https://github.com/The-AI-Alliance/GEO-Bench-VLM" target="_blank">GEOBench-VLM</a> · <a href="https://github.com/open-compass/VLMEvalKit" target="_blank">VLMEvalKit</a> · <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank">lmms-eval</a>.</p></div>
   <div class="filters" id="bfilters">
     <span class="chip on" data-b="all">All</span>
     <span class="chip" data-b="vision">Vision FM</span>
@@ -1502,42 +1502,42 @@
      <div class="bh"><h3><a href="https://hf.co/papers/2511.15658" target="_blank">GEO-Bench-2</a><span class="yr">2025</span></h3>
      <span class="badge production">Vision track</span></div>
      <div class="measures">Classification, segmentation, regression, detection, instance seg — grouped into capability groups with a standardized adaptation protocol</div>
-     <div class="lead">Reported leaders: <b class="">TerraMind (multiple capability groups) · Prithvi-EO 2.0 · Clay</b></div>
+     <div class="lead">Top (official leaderboard, Nov 2025): <b class="">Clay-V1 ViT-B · ConvNeXt-XLarge (ImageNet) · DINOv3 ConvNeXt-L (web)</b></div>
      <div class="find">No single GeoFM dominates across tasks; EO-pretrained models beat natural-image models on multispectral tasks, but DINOv3-class baselines stay competitive on RGB.</div>
-     <div class="links"><a href="https://hf.co/papers/2511.15658" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/The-AI-Alliance/GEO-Bench-2" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard" target="_blank" rel="noopener">Leaderboard ↗</a></div>
+     <div class="links"><a href="https://hf.co/papers/2511.15658" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/The-AI-Alliance/GEO-Bench-2" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard" target="_blank" rel="noopener">Leaderboard ↗</a><a href="https://research.taylorgeospatial.org/satml-leaderboard/#/leaderboard" target="_blank" rel="noopener">SatML leaderboard ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2412.04204" target="_blank">PANGAEA</a><span class="yr">2024</span></h3>
      <span class="badge production">Vision track</span></div>
      <div class="measures">Global multi-domain dense prediction under a frozen-encoder protocol</div>
-     <div class="lead">Reported leaders: <b class="">varies by domain; FLORO reports strong results with a small pretraining set</b></div>
+     
      <div class="find">Frozen-encoder rankings differ sharply from fine-tuned rankings — adaptation protocol changes who wins.</div>
      <div class="links"><a href="https://arxiv.org/abs/2412.04204" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/VMarsocci/pangaea-bench" target="_blank" rel="noopener">Code ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2402.02544" target="_blank">LHRS-Bench</a><span class="yr">2024</span></h3>
      <span class="badge vlmb">VLM track</span></div>
      <div class="measures">RS understanding &amp; reasoning, 690 multiple-choice questions across capability levels</div>
-     <div class="lead">Reported leaders: <b class="">LHRS-Bot-Nova (among open RS models at release)</b></div>
+     
      <div class="find">Small (108 images) — treat as a probe, not a ranking; contamination with common RS training sets is a real risk.</div>
      <div class="links"><a href="https://arxiv.org/abs/2402.02544" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/NJU-LHRS/LHRS-Bot" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/datasets/PumpkinCat/LHRS_Data/tree/main/LHRS-Bench" target="_blank" rel="noopener">Dataset ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2506.01667" target="_blank">EarthMind-Bench</a><span class="yr">2025</span></h3>
      <span class="badge vlmb">VLM track</span></div>
      <div class="measures">Multi-granular (image/region/pixel) + multi-sensor (optical+SAR) understanding, MC and open-ended</div>
-     <div class="lead">Reported leaders: <b class="">EarthMind-4B (reported to surpass GPT-4o)</b></div>
+     
      <div class="find">SAR subsets crush RGB-trained models: e.g. reported grounding-style scores EarthMind 13.6 vs GeoChat 2.6 (SAR) — the sensor gap is bigger than the model gap.</div>
      <div class="links"><a href="https://arxiv.org/abs/2506.01667" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/shuyansy/EarthMind" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/datasets/sy1998/EarthMind-Bench" target="_blank" rel="noopener">Dataset ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2503.15816" target="_blank">RSMMVP</a><span class="yr">2025</span></h3>
      <span class="badge vlmb">VLM track</span></div>
      <div class="measures">Vision-centric probes (counting, relative position, small objects) built from CLIP-blind pairs</div>
-     <div class="lead">Reported leaders: <b class="none">none — designed to expose failures</b></div>
+     
      <div class="find">RS MLLMs fail systematically on spatial/counting probes; the bottleneck is the CLIP-class encoder (Slot A), not the LLM.</div>
      <div class="links"><a href="https://arxiv.org/abs/2503.15816" target="_blank" rel="noopener">Paper ↗</a><a href="https://huggingface.co/datasets/IVUlab/RSMMVP" target="_blank" rel="noopener">Dataset ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2406.12384" target="_blank">VRSBench / GeoChat-Bench</a><span class="yr">2024</span></h3>
      <span class="badge vlmb">VLM track</span></div>
      <div class="measures">Captioning, VQA, visual grounding on RS imagery</div>
-     <div class="lead">Reported leaders: <b class="">rotates with each release</b></div>
+     
      <div class="find">Grounding IoU and text metrics diverge — always report both; many instruction sets share source data with these benchmarks (contamination).</div>
      <div class="links"><a href="https://arxiv.org/abs/2406.12384" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/lx709/VRSBench" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/datasets/xiang709/VRSBench" target="_blank" rel="noopener">Dataset ↗</a></div>
    </article><article class="bench">
@@ -1553,12 +1553,12 @@
      <div class="measures">Ultra-high-resolution RS imagery (thousands of px per side) — perception and reasoning sub-tasks</div>
      
      <div class="find">Directly measures G13 (resolution vs context). Token-pruning, zoom-search and program-execution methods (LRS-VQA, ZoomSearch, GeoScope) all target this regime.</div>
-     <div class="links"><a href="https://arxiv.org/abs/2503.23771" target="_blank" rel="noopener">Paper ↗</a></div>
+     <div class="links"><a href="https://arxiv.org/abs/2503.23771" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/AI9Stars/XLRS-Bench" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/datasets/initiacms/XLRS-Bench-lite" target="_blank" rel="noopener">Dataset ↗</a><a href="https://xlrs-bench.github.io/home_page.html#leaderboard" target="_blank" rel="noopener">Leaderboard ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2603.19039" target="_blank">TerraScope-Bench</a><span class="yr">2026</span></h3>
      <span class="badge vlmb">VLM track</span></div>
      <div class="measures">Pixel-grounded geospatial reasoning: coverage %, absolute area, distance, comparative area ranking, boundary relations, building change (3,837 samples)</div>
-     <div class="lead">Reported leaders: <b class="">TerraScope (authors' report)</b></div>
+     
      <div class="find">Moves VLM eval from 'is the answer right' to quantities that have to come from masks. New, so it has a single-source result so far.</div>
      <div class="links"><a href="https://arxiv.org/abs/2603.19039" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/shuyansy/Earth-Observation-VLMs" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/datasets/sy1998/TerraScope-Bench" target="_blank" rel="noopener">Dataset ↗</a></div>
    </article><article class="bench">
@@ -1579,7 +1579,7 @@
      <div class="bh"><h3><a href="https://arxiv.org/abs/2610.13636" target="_blank">AESP (answer-grounding consistency)</a><span class="yr">2026</span></h3>
      <span class="badge vlmb">VLM track</span></div>
      <div class="measures">Whether a grounded-VQA model's localized evidence actually supports its textual answer</div>
-     <div class="lead">Reported leaders: <b class="none">none — diagnostic</b></div>
+     
      <div class="find">Right answers with unsupported grounding are common. Pairs with FaithRS / GeoSolver on G14 faithfulness.</div>
      <div class="links"><a href="https://arxiv.org/abs/2610.13636" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/pingggg516/AESP-Evaluation" target="_blank" rel="noopener">Code ↗</a></div>
    </article><article class="bench">
@@ -1588,7 +1588,7 @@
      <div class="measures">Rare-scene RS interpretation (10,738 military-related images), multitask</div>
      
      <div class="find">Existing benchmarks are dominated by common urban/rural scenes, so long-tail performance goes unmeasured.</div>
-     <div class="links"><a href="https://arxiv.org/abs/2607.24810" target="_blank" rel="noopener">Paper ↗</a></div>
+     <div class="links"><a href="https://arxiv.org/abs/2607.24810" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/weiweinuonuox/RRS-10K-A-Benchmark-for-rare-remote-sensing-image-interpretation" target="_blank" rel="noopener">Code ↗</a></div>
    </article><article class="bench">
      <div class="bh"><h3><a href="https://arxiv.org/abs/2608.02039" target="_blank">RSVideo</a><span class="yr">2026</span></h3>
      <span class="badge vlmb">VLM track</span></div>
@@ -1607,9 +1607,9 @@
      <div class="bh"><h3><a href="https://arxiv.org/abs/2610.05790" target="_blank">FairRSFM</a><span class="yr">2026</span></h3>
      <span class="badge production">Vision track</span></div>
      <div class="measures">Biome-aware group robustness (14 biomes → 6 macro-groups) under frozen-backbone eval on m-EuroSAT, m-BigEarthNet, m-SA-Crop-Type, MMEarth20K</div>
-     <div class="lead">Reported leaders: <b class="">Prithvi-EO 2.0, SatMAE, DOFA evaluated</b></div>
+     
      <div class="find">Aggregate scores hide biome gaps. Prithvi-EO 2.0 gets 90.98% macro-F1 on m-EuroSAT but 83.72% mean worst-group.</div>
-     <div class="links"><a href="https://arxiv.org/abs/2610.05790" target="_blank" rel="noopener">Paper ↗</a></div>
+     <div class="links"><a href="https://arxiv.org/abs/2610.05790" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/aminurhossain/FairRSFM" target="_blank" rel="noopener">Code ↗</a></div>
    </article><!--/pre:bench--></div>
 </section>
 
@@ -1838,12 +1838,12 @@ function bench(){
     const t=b.track||"vision";
     const leaders=(b.leaders||[]).filter(Boolean);
     const unknown=leaders.every(l=>/^none/i.test(l));
-    const links=[["Paper",b.link],["Code",b.code],["Dataset",b.dataset],["Leaderboard",b.leaderboard]].filter(x=>x[1]);
+    const links=[["Paper",b.link],["Code",b.code],["Dataset",b.dataset],["Leaderboard",b.leaderboard],["SatML leaderboard",b.community_leaderboard]].filter(x=>x[1]);
     return `<article class="bench">
      <div class="bh"><h3><a href="${b.link}" target="_blank">${b.name}</a><span class="yr">${b.year}</span></h3>
      <span class="badge ${TRACK_CLS[t]||"production"}">${TRACK_LBL[t]||t}</span></div>
      <div class="measures">${b.measures}</div>
-     ${leaders.length?`<div class="lead">Reported leaders: <b class="${unknown?"none":""}">${leaders.join(" · ")}</b></div>`:""}
+     ${leaders.length?`<div class="lead">Top${b.leaders_note?" ("+b.leaders_note+")":""}: <b class="${unknown?"none":""}">${leaders.join(" · ")}</b></div>`:""}
      <div class="find">${b.finding}</div>
      <div class="links">${links.map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>
    </article>`}).join("")||"<p style='color:var(--muted)'>No benchmarks in this track yet.</p>";

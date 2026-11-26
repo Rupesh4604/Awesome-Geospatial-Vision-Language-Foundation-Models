@@ -80,12 +80,12 @@ function renderBench() {
     const t = b.track || "vision";
     const leaders = (b.leaders || []).filter(Boolean);
     const unknown = leaders.every((l) => /^none/i.test(l));
-    const links = [["Paper", b.link], ["Code", b.code], ["Dataset", b.dataset], ["Leaderboard", b.leaderboard]].filter((x) => x[1]);
+    const links = [["Paper", b.link], ["Code", b.code], ["Dataset", b.dataset], ["Leaderboard", b.leaderboard], ["SatML leaderboard", b.community_leaderboard]].filter((x) => x[1]);
     return `<article class="bench">
      <div class="bh"><h3><a href="${esc(b.link)}" target="_blank">${esc(b.name)}</a><span class="yr">${esc(b.year)}</span></h3>
      <span class="badge ${TRACK_CLS[t] || "production"}">${esc(TRACK_LBL[t] || t)}</span></div>
      <div class="measures">${esc(b.measures)}</div>
-     ${leaders.length ? `<div class="lead">Reported leaders: <b class="${unknown ? "none" : ""}">${leaders.map(esc).join(" · ")}</b></div>` : ""}
+     ${leaders.length ? `<div class="lead">Top${b.leaders_note ? " (" + esc(b.leaders_note) + ")" : ""}: <b class="${unknown ? "none" : ""}">${leaders.map(esc).join(" · ")}</b></div>` : ""}
      <div class="find">${esc(b.finding)}</div>
      <div class="links">${links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>
    </article>`;
