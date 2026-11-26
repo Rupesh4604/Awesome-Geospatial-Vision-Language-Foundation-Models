@@ -272,11 +272,11 @@ Interactive walkthrough: **[Anatomy of an RS-VLM](https://geofm.rupeshmediboyina
 ├── index.html            # Dashboard (landscape · roadmap · gaps · benchmarks)
 ├── anatomy.html          # Interactive RS-VLM pipeline explainer
 ├── matrix.html           # RS-VLM comparison matrix (three-slot breakdown)
+├── _config.yml           # Publishes only the site pages
 ├── 01-roadmap/           # Learning roadmap
-├── 02-papers/            # Paper dissections (5-layer template)
 ├── 03-registry/          # models.json + leaderboard.json (single source of truth)
 ├── 04-next-gen/          # Gap map & design candidates
-└── vision-language-models.md / vision-foundation-models.md   # Reference notes
+└── scripts/prerender.mjs # Writes the model cards into index.html for search engines
 ```
 
 ## Generalist VLM baselines (watch list)
@@ -298,4 +298,4 @@ Two standing lessons: (1) generalists inherit no EO physics — multispectral/SA
 
 ## Contributing
 
-PRs welcome — especially: new models added to [`03-registry/models.json`](03-registry/models.json) (the dashboard reads it directly), corrections to the [Comparison Matrix](matrix.html) slots, and verified benchmark numbers in [`03-registry/leaderboard.json`](03-registry/leaderboard.json). Please include a paper/code link for every claim.
+PRs welcome — especially: new models added to [`03-registry/models.json`](03-registry/models.json) (the dashboard reads it directly), corrections to the [Comparison Matrix](matrix.html) slots, and verified benchmark numbers in [`03-registry/leaderboard.json`](03-registry/leaderboard.json). Please include a paper/code link for every claim. After editing `03-registry/models.json` or `leaderboard.json`, run `node scripts/prerender.mjs` so the dashboard's HTML (what search engines read) matches the registry.

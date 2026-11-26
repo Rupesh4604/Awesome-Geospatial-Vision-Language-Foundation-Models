@@ -126,7 +126,7 @@
   .gap .lbl{font-family:var(--font-mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:12px 0 4px}
   .gap p{font-size:14px;color:var(--i2);line-height:1.6}
   .gap .opp{font-size:14px;line-height:1.6;color:var(--text);border-left:2px solid var(--accent2);padding-left:10px}
-  /* workflow */
+  /* shared step and note cards */
   .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
   .step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-card);padding:20px}
   .step .num{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-ac);font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:12px}
@@ -180,19 +180,24 @@
 <div class="page-head">
   <div class="eyebrow">Geospatial vision + vision-language foundation models</div>
   <h1>The GeoFM landscape, <em>mapped</em>.</h1>
-  <div class="sub">Models, a learning roadmap, open problems and benchmarks for Earth-observation foundation models and RS-VLMs. <span class="upd" id="upd"></span></div>
+  <div class="sub">Models, a learning roadmap, open problems and benchmarks for Earth-observation foundation models and RS-VLMs. <span class="upd" id="upd"><!--pre:upd-->Registry updated 2026-11-16 · 96 models<!--/pre:upd--></span></div>
 </div>
 <nav class="tabs" aria-label="Dashboard sections"><div class="in" role="tablist">
   <a href="#landscape" role="tab" data-tab="landscape" aria-selected="true">Landscape</a>
   <a href="#roadmap" role="tab" data-tab="roadmap">Learning Roadmap<span class="cnt" id="rmcnt"></span></a>
   <a href="#gaps" role="tab" data-tab="gaps">Gap Map</a>
   <a href="#bench" role="tab" data-tab="bench">Benchmarks</a>
-  <a href="#workflow" role="tab" data-tab="workflow">Workflow</a>
 </div></nav>
 <main>
 
 <section id="landscape" class="tab active">
-  <div class="stats" id="stats"></div>
+  <div class="stats" id="stats"><!--pre:stats-->
+   <div class="stat"><div class="n">96</div><div class="l">models tracked</div></div>
+   <div class="stat"><div class="n">66</div><div class="l">frontier (2025–26)</div></div>
+   <div class="stat"><div class="n">11</div><div class="l">production-ready</div></div>
+   <div class="stat"><div class="n">63</div><div class="l">vision-language models</div></div>
+   <div class="stat"><div class="n">14</div><div class="l">open gaps mapped</div></div>
+   <div class="stat"><div class="n">16</div><div class="l">benchmarks tracked</div></div><!--/pre:stats--></div>
   <div class="filters">
     <input type="search" id="q" placeholder="Search models…">
     <span class="chip on" data-f="all">All</span>
@@ -209,23 +214,1281 @@
     <span class="chip" data-m="Temporal">Temporal</span>
     <span class="chip" data-m="Text">Text/VLM</span>
   </div>
-  <div class="grid" id="cards"></div>
-  <div class="timeline" id="timeline"></div>
+  <div class="grid" id="cards"><!--pre:cards-->
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2603.12762" target="_blank">TerraFlow</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">300M params · Flow/latent</div>
+    <div class="idea">Joint multimodal-multitemporal representation learning</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Flow/latent</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2603.23408" target="_blank">GeoSANE</a></h3><span class="yr">2026 · HSG/Michigan</span></div>
+    <div class="meta">n/a params · Weight generation</div>
+    <div class="idea">Learns from model weights, not data — generates task networks from existing FMs</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Weight generation</span>
+      <span class="tag mod">Meta</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2604.10591" target="_blank">GeoMeld-FM</a></h3><span class="yr">2026 · IITB/MBZUAI</span></div>
+    <div class="meta">300M params · MAE+JEPA+CLIP hybrid</div>
+    <div class="idea">Spatially-aligned multimodal dataset + agentic captions; JEPA + contrastive hybrid objective</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">MAE+JEPA+CLIP hybrid</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2605.28174" target="_blank">FLORO</a></h3><span class="yr">2026 · KAUST</span></div>
+    <div class="meta">300M params · MAE</div>
+    <div class="idea">Ecological focus; adapts to varying sensor configs; strong on PANGAEA with small pretraining set</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">MAE</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">UAV</span><span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2601.02783" target="_blank">EarthVL</a></h3><span class="yr">2026 · Wuhan Univ</span></div>
+    <div class="meta">7B params · VLM understanding+generation</div>
+    <div class="idea">Unifies EO understanding AND text-conditioned image generation</div>
+    <div class="meta" style="margin-top:2px">📚 Progressive EO understanding + generation corpus</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">generation</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM understanding+generation</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2601.04118" target="_blank">GeoReason</a></h3><span class="yr">2026 · CAS</span></div>
+    <div class="meta">7B params · VLM reasoning (RL)</div>
+    <div class="idea">Aligns thinking and answering — penalizes reasoning/answer contradictions</div>
+    <div class="meta" style="margin-top:2px">📚 Logical-consistency RL over RS QA</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RL)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2602.14201" target="_blank">GeoEyes</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">7B params · VLM agentic UHR</div>
+    <div class="idea">On-demand visual focusing with evidence chains on ultra-high-res imagery</div>
+    <div class="meta" style="margin-top:2px">📚 Focus/evidence annotations on UHR imagery</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">agentic-zoom</span><span class="tag task">evidence-grounding</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2604.17243" target="_blank">RemoteShield</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">7B params · VLM robust</div>
+    <div class="idea">Consistent behavior under realistic perturbations via preference learning</div>
+    <div class="meta" style="margin-top:2px">📚 Semantic-equivalence clusters (clean + perturbed samples)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">scene-cls</span><span class="tag task">caption</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM robust</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://ojs.aaai.org/index.php/AAAI/article/view/38153" target="_blank">MaRS</a></h3><span class="yr">2026 · Wuhan Univ</span></div>
+    <div class="meta">Cross-granularity contrastive + meta-modality attention</div>
+    <div class="idea">VHR (0.35 m) SAR–optical FM on MaRS-16M (Umbra/Capella X-band); tackles layover/speckle misalignment (AAAI 2026)</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Cross-granularity contrastive + meta-modality attention</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2608.15456" target="_blank">AlignJEPA</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">light aligner params · Predictive vision–language alignment</div>
+    <div class="idea">Predicts text embeddings from masked GeoFM tokens — cheap way to give a pure-vision GeoFM language alignment</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Predictive vision–language alignment</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2609.37340" target="_blank">HyperSAM</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">Promptable hyperspectral FM</div>
+    <div class="idea">Reuses SAM's geometric/interactive priors for material-level hyperspectral segmentation</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Promptable hyperspectral FM</span>
+      <span class="tag mod">HSI</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2610.05731" target="_blank">T-JEPA</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">Temporal JEPA</div>
+    <div class="idea">Uses irregular EO revisit gaps as supervision — predicts latent transitions conditioned on Δt</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Temporal JEPA</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.14281" target="_blank">UniFlow-RS</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">Latent flow-matching predictor</div>
+    <div class="idea">One generative prediction process replaces per-task decoders/heads</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Latent flow-matching predictor</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2603.09551" target="_blank">GeoSolver</a></h3><span class="yr">2026 · Jilin Univ</span></div>
+    <div class="meta">9B params · VLM reasoning (process RL)</div>
+    <div class="idea">Token-level process reward model (GeoPRM) + Process-Aware Tree-GRPO; scales test-time reasoning with verifiable faithfulness</div>
+    <div class="meta" style="margin-top:2px">📚 Geo-PRM-2M (MCTS + hallucination-injected process labels), Geo-CoT380k</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">detection</span><span class="tag task">counting</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (process RL)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2603.19039" target="_blank">TerraScope</a></h3><span class="yr">2026 · Trento/TU Berlin/TUM/MBZUAI</span></div>
+    <div class="meta">8B params · VLM grounded reasoning</div>
+    <div class="idea">Pixel-grounded reasoning: masks inside reasoning chains; optical/SAR adaptive fusion + bi-temporal change; TerraScope-Bench</div>
+    <div class="meta" style="margin-top:2px">📚 Terra-CoT 1M (masks embedded in CoT) + 2M RES pairs</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">ref-seg</span><span class="tag task">reasoning-seg</span><span class="tag task">reasoning-CoT</span><span class="tag task">change-desc</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded reasoning</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2607.15942" target="_blank">MLRS (More with Less)</a></h3><span class="yr">2026 · INSAIT</span></div>
+    <div class="meta">8B params · VLM generalist + tool RL</div>
+    <div class="idea">No RS-specific architecture: InternVL3.5 + SAM3 tool call, trained with multi-task Group Relative Tool Optimization; strong OOD</div>
+    <div class="meta" style="margin-top:2px">📚 80K curated from 2.3M image–prompt pool</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">caption</span><span class="tag task">detection</span><span class="tag task">grounding-HBB</span><span class="tag task">ref-seg</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM generalist + tool RL</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2604.17504" target="_blank">RS-HyRe-R1</a></h3><span class="yr">2026 · Central South Univ</span></div>
+    <div class="meta">3B params · VLM reasoning (RL)</div>
+    <div class="idea">Hybrid rewards counter RL-induced 'perceptual inertia' (over-reliance on salient cues)</div>
+    <div class="meta" style="margin-top:2px">📚 1.6k RL samples (VRSBench/NWPU-VHR10/RSVQA-LR)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">grounding-HBB</span><span class="tag task">detection</span><span class="tag task">VQA</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RL)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2610.23416" target="_blank">GeoReason-Seg</a></h3><span class="yr">2026 · CityU HK/PKU/Samsung</span></div>
+    <div class="meta">4B params · VLM reasoning-seg</div>
+    <div class="idea">Fixes 'sequential alienation' of the [SEG] token from visual grounding (Qwen3-VL + SAM2 decoder); not the 2601.04118 GeoReason</div>
+    <div class="meta" style="margin-top:2px">📚 EarthReason, RRSIS-D (+GeoChat-Instruct/VRSBench aux)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">reasoning-seg</span><span class="tag task">ref-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning-seg</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2610.18369" target="_blank">FaithRS</a></h3><span class="yr">2026 · Wuhan Univ+</span></div>
+    <div class="meta">0.8–9B params · VLM faithful reasoning (RL)</div>
+    <div class="idea">Hallucination-aware self-reflection; GSPO with faithfulness + revision-safety rewards</div>
+    <div class="meta" style="margin-top:2px">📚 SFHD-43K hallucination diagnoses</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">reasoning-CoT</span><span class="tag task">honest-refusal</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM faithful reasoning (RL)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2610.18388" target="_blank">ReDiS</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">VLM self-evolving reasoning</div>
+    <div class="idea">Separates reasoning exploration from error diagnosis to avoid reinforcing shared errors in self-training</div>
+    <div class="meta" style="margin-top:2px">📚 self-generated, diagnosis-filtered</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM self-evolving reasoning</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2610.23377" target="_blank">FloodVLM-Pix</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">VLM grounded (domain)</div>
+    <div class="idea">First language + pixel-level flood understanding benchmark and model</div>
+    <div class="meta" style="margin-top:2px">📚 131.2k flood patches with text + masks</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">caption</span><span class="tag task">ref-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded (domain)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2610.12517" target="_blank">TerraAgent</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">VLM agentic (multi-agent)</div>
+    <div class="idea">Demonstration-grounded multi-agent reasoning for long-context (multi-tile, multi-temporal) RS-VQA</div>
+    <div class="meta" style="margin-top:2px">📚 retrieved demonstrations across GSD/sensors</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">agentic-zoom</span><span class="tag task">evidence-grounding</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic (multi-agent)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.12699" target="_blank">GeoScope</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">training-free params · VLM agentic (program exec)</div>
+    <div class="idea">Finds a 'counting horizon' (~5 objects per view) for 8 open VLMs; executes programs instead of trusting a single view</div>
+    <div class="meta" style="margin-top:2px">📚 —</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">counting</span><span class="tag task">agentic-zoom</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic (program exec)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.13776" target="_blank">DisasterAgent</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">VLM agentic (domain)</div>
+    <div class="idea">Evidence-driven agent producing verifiable disaster reports</div>
+    <div class="meta" style="margin-top:2px">📚 —</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">damage-assessment</span><span class="tag task">caption</span><span class="tag task">evidence-grounding</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic (domain)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.11849" target="_blank">Copernicus-FM</a></h3><span class="yr">2025 · TUM</span></div>
+    <div class="meta">300M params · MAE + metadata</div>
+    <div class="idea">Unified Copernicus sensors incl. atmospheric variables; metadata conditioning</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">MAE + metadata</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Atmos</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2504.11171" target="_blank">TerraMind</a></h3><span class="yr">2025 · IBM/ESA</span></div>
+    <div class="meta">500M params · Any-to-any generative</div>
+    <div class="idea">Any-to-any modality generation; Thinking-in-Modalities at inference; tops GEO-Bench-2 groups</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Any-to-any generative</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">DEM</span><span class="tag mod">Text</span><span class="tag mod">Vector</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2502.09356" target="_blank">Galileo</a></h3><span class="yr">2025 · NASA Harvest et al.</span></div>
+    <div class="meta">100M–300M params · Dual contrastive+MAE</div>
+    <div class="idea">Handles arbitrary subsets of modalities/timesteps; strong pixel-timeseries + image tasks</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Dual contrastive+MAE</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Weather</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2507.22291" target="_blank">AlphaEarth Foundations</a></h3><span class="yr">2025 · Google DeepMind</span></div>
+    <div class="meta">n/a (field) params · Embedding field</div>
+    <div class="idea">Analysis-ready global embeddings, not a backbone; new paradigm, weak transferability/interpretability</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Embedding field</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">LiDAR</span><span class="tag mod">Text</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2511.13655" target="_blank">OlmoEarth</a></h3><span class="yr">2025 · AI2</span></div>
+    <div class="meta">300M params · Latent MIM</div>
+    <div class="idea">Fully open end-to-end stack (data→weights→deploy); latent-space masking objective</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Latent MIM</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">RGB</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2501.06828" target="_blank">GeoPix</a></h3><span class="yr">2025 · PKU/LIESMARS</span></div>
+    <div class="meta">7B params · VLM grounded</div>
+    <div class="idea">Pixel-level MLLM with class-wise learnable memory for multi-scale RS objects</div>
+    <div class="meta" style="margin-top:2px">📚 GeoPixInstruct 65k (masks from iSAID/DIOR-class sets)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">ref-seg</span><span class="tag task">multi-target-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2501.13925" target="_blank">GeoPixel</a></h3><span class="yr">2025 · MBZUAI</span></div>
+    <div class="meta">7B params · VLM grounded</div>
+    <div class="idea">Pixel grounding via &lt;SEG&gt; token + mask decoder; AnyRes up to 4K</div>
+    <div class="meta" style="margin-top:2px">📚 GeoPixelD grounded conversations (set-of-marks + spatial priors)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">ref-seg</span><span class="tag task">multi-target-seg</span><span class="tag task">grounded-conversation</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.11070" target="_blank">Falcon (RS)</a></h3><span class="yr">2025 · TianHui Lab</span></div>
+    <div class="meta">0.7B params · VLM unified (Florence-style)</div>
+    <div class="idea">0.7B model, 14 tasks image→region→pixel — capability density over scale</div>
+    <div class="meta" style="margin-top:2px">📚 Falcon_SFT 78M samples / 5.6M images, 14 tasks</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">detection</span><span class="tag task">grounding-HBB</span><span class="tag task">grounding-OBB</span><span class="tag task">ref-seg</span><span class="tag task">change-desc</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM unified (Florence-style)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.06312" target="_blank">DOFA-CLIP</a></h3><span class="yr">2025 · TUM</span></div>
+    <div class="meta">300M+ params · CLIP contrastive (multi-sensor)</div>
+    <div class="idea">CLIP for ANY sensor via DOFA wavelength-conditioned encoder — text-aligned multi-sensor space</div>
+    <div class="meta" style="margin-top:2px">📚 GeoLangBind-2M agglomerative EO-text corpus</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">zero-shot-cls</span><span class="tag task">retrieval</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">CLIP contrastive (multi-sensor)</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">HSI</span><span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.23330" target="_blank">EagleVision</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">7B params · VLM object-attribute</div>
+    <div class="idea">Object-level detection + per-object attribute dialogue</div>
+    <div class="meta" style="margin-top:2px">📚 EVAttrs-95k (object attribute annotations)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">detection</span><span class="tag task">grounding-OBB</span><span class="tag task">object-attribute-desc</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM object-attribute</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.16326" target="_blank">OmniGeo</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">GeoAI generalist fusing imagery with spatial/vector data</div>
+    <div class="meta" style="margin-top:2px">📚 Mixed GeoAI corpora (imagery + metadata + spatial/vector)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">VQA</span><span class="tag task">geo-reasoning</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span><span class="tag mod">Vector</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2504.09644" target="_blank">SegEarth-R1</a></h3><span class="yr">2025 · XJTU</span></div>
+    <div class="meta">7B params · VLM reasoning-seg</div>
+    <div class="idea">Geospatial pixel reasoning: implicit queries ('where could flooding damage crops?') → masks</div>
+    <div class="meta" style="margin-top:2px">📚 EarthReason (implicit-query reasoning segmentation)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">reasoning-seg</span><span class="tag task">ref-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning-seg</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2504.12795" target="_blank">EarthGPT-X</a></h3><span class="yr">2025 · BIT</span></div>
+    <div class="meta">7B params · VLM visual-prompt multi-source</div>
+    <div class="idea">Flexible visual prompting (point/box/free-form) across optical, SAR, IR</div>
+    <div class="meta" style="margin-top:2px">📚 Multi-source spatial-prompt instruction data</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">region-caption</span><span class="tag task">grounding-HBB</span><span class="tag task">point-prompting</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM visual-prompt multi-source</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">IR</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2505.12099" target="_blank">TinyRS-R1</a></h3><span class="yr">2025 · METU</span></div>
+    <div class="meta">2B params · VLM reasoning (GRPO)</div>
+    <div class="idea">Compact 2B reasoning RS-VLM — R1-style RL at small scale</div>
+    <div class="meta" style="margin-top:2px">📚 2M RS instructions + CoT distillation + GRPO</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (GRPO)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2505.21375" target="_blank">GeoLLaVA-8K</a></h3><span class="yr">2025 · MiliLab/Wuhan</span></div>
+    <div class="meta">7B params · VLM UHR</div>
+    <div class="idea">First 8K-resolution RS MLLM — background token pruning + anchored compression</div>
+    <div class="meta" style="margin-top:2px">📚 SuperRS-VQA 0.1M + HighRS-VQA 0.7M (ultra-high-res)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2506.01667" target="_blank">EarthMind</a></h3><span class="yr">2025 · Trento/TUM+</span></div>
+    <div class="meta">4B params · VLM grounded multi-sensor</div>
+    <div class="idea">Spatial attention prompting + optical-SAR fusion; multi-granular image→region→pixel</div>
+    <div class="meta" style="margin-top:2px">📚 EarthMind corpus (paired optical-SAR + multi-granular annotations)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">VQA</span><span class="tag task">region-caption</span><span class="tag task">ref-seg</span><span class="tag task">change-desc</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded multi-sensor</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2507.19280" target="_blank">RemoteReasoner</a></h3><span class="yr">2025 · Hohai/SEU</span></div>
+    <div class="meta">7B params · VLM reasoning (RL)</div>
+    <div class="idea">One RL-trained reasoner transforms outputs to region/pixel/object tasks without per-task fine-tuning</div>
+    <div class="meta" style="margin-top:2px">📚 RL (GRPO) on multi-granularity EO tasks</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">reasoning-CoT</span><span class="tag task">grounding-HBB</span><span class="tag task">region-cls</span><span class="tag task">ref-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RL)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2509.25026" target="_blank">GeoVLM-R1</a></h3><span class="yr">2025 · IBM/MBZUAI</span></div>
+    <div class="meta">4B–7B params · VLM reasoning (RFT)</div>
+    <div class="idea">Reward-guided fine-tuning boosts structured EO reasoning across tasks</div>
+    <div class="meta" style="margin-top:2px">📚 Reinforcement fine-tuning over EO task suites</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">change-desc</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RFT)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2509.22221" target="_blank">RSThinker</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">7B params · VLM reasoning (CoT)</div>
+    <div class="idea">Faithful chain-of-thought grounded in detected evidence, not confabulated steps</div>
+    <div class="meta" style="margin-top:2px">📚 Perceptually-grounded geospatial CoT data</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">reasoning-CoT</span><span class="tag task">grounding-HBB</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (CoT)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2511.12267" target="_blank">ZoomEarth</a></h3><span class="yr">2025 · XJTU</span></div>
+    <div class="meta">7B params · VLM agentic UHR</div>
+    <div class="idea">Active perception: learned cropping/zooming policy for ultra-high-res scenes</div>
+    <div class="meta" style="margin-top:2px">📚 LRS-GRO style UHR annotation + zoom policies</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">agentic-zoom</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2511.22645" target="_blank">GeoZero</a></h3><span class="yr">2025 · MiliLab</span></div>
+    <div class="meta">7B params · VLM reasoning (RL-zero)</div>
+    <div class="idea">R1-Zero-style: reasoning incentivized purely by RL rewards on geospatial tasks</div>
+    <div class="meta" style="margin-top:2px">📚 RL from scratch on geospatial scenes (no SFT CoT)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">reasoning-CoT</span><span class="tag task">scene-cls</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RL-zero)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2512.02715" target="_blank">GeoViS</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">7B params · VLM agentic</div>
+    <div class="idea">Geospatially-rewarded iterative visual search (tree-structured hypothesis refinement)</div>
+    <div class="meta" style="margin-top:2px">📚 Search-trajectory training data over large scenes</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">grounding-HBB</span><span class="tag task">agentic-zoom</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2512.02517" target="_blank">SkyMoE</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">7B+ (MoE) params · VLM MoE</div>
+    <div class="idea">Mixture-of-experts routing per geospatial interpretation task</div>
+    <div class="meta" style="margin-top:2px">📚 Multi-task geospatial interpretation corpora</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM MoE</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2512.20013" target="_blank">SegEarth-R2</a></h3><span class="yr">2025 · XJTU</span></div>
+    <div class="meta">7B params · VLM reasoning-seg</div>
+    <div class="idea">Comprehensive language-guided segmentation: granularity + multiplicity + reasoning in one</div>
+    <div class="meta" style="margin-top:2px">📚 LaSeRS (hierarchical, multi-target language-guided seg)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">ref-seg</span><span class="tag task">reasoning-seg</span><span class="tag task">multi-target-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning-seg</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.23844" target="_blank">FlexiMo</a></h3><span class="yr">2025 · AIR-CAS/Southeast/HZDR</span></div>
+    <div class="meta">86M (ViT-B) params · Resolution-flexible adaptation</div>
+    <div class="idea">Plug-and-play, parameter-free module lets a pretrained GeoFM (DOFA) accept arbitrary GSD / patch sizes; plus wavelength-based channel adaptation</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Resolution-flexible adaptation</span>
+      <span class="tag mod">MSI</span><span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2505.21357" target="_blank">AgriFM</a></h3><span class="yr">2025 · HKU/Beihang/Wuhan</span></div>
+    <div class="meta">Supervised spatiotemporal pretraining</div>
+    <div class="idea">Agriculture-specific FM; 25M MODIS/Landsat/Sentinel-2 images supervised by GLC_FCS30D land-cover fractions; multi-scale phenology for crop mapping</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Supervised spatiotemporal pretraining</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2507.13812" target="_blank">SkySense V2</a></h3><span class="yr">2025 · Ant Group/Wuhan</span></div>
+    <div class="meta">Unified multimodal SSL</div>
+    <div class="idea">Replaces SkySense's per-modality backbones with one unified backbone + RS-tailored SSL</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Unified multimodal SSL</span>
+      <span class="tag mod">RGB</span><span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2507.07527" target="_blank">MAPEX</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">Mixture of modality experts</div>
+    <div class="idea">Pretrain multi-modal MoE, then prune experts to the modalities a task actually uses — smaller, cheaper fine-tuning</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Mixture of modality experts</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2505.18022" target="_blank">RemoteSAM</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">Referring-seg foundation model</div>
+    <div class="idea">Auto-built large EO referring-seg corpus; one model covers cls/det/seg/grounding via referring-expression interface</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Referring-seg foundation model</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2509.26016" target="_blank">GeoLink</a></h3><span class="yr">2025 · PKU/CASIA/EPFL</span></div>
+    <div class="meta">300M (ViT-L) params · Contrastive image–OSM graph</div>
+    <div class="idea">Uses OpenStreetMap as a pretraining signal (multi-granularity contrastive/consistency) and as a downstream fusion input for urban tasks (NeurIPS 2025)</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Contrastive image–OSM graph</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Vector</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2512.05025" target="_blank">RAMEN</a></h3><span class="yr">2025 · Paris Cité/Inria/INRAE</span></div>
+    <div class="meta">98.5M enc + 33M dec params · MAE, resolution as control parameter</div>
+    <div class="idea">Spatial resolution becomes a controllable *output* parameter — one encoder for S1/S2/VHR/DEM at any GSD; strong on PANGAEA</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">MAE, resolution as control parameter</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">RGB</span><span class="tag mod">DEM</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2509.21976" target="_blank">Geo-R1</a></h3><span class="yr">2025 · Zhejiang/Bristol</span></div>
+    <div class="meta">3B params · VLM reasoning (RFT)</div>
+    <div class="idea">Reason-then-act RFT for few-shot geospatial referring (REC/OVD/RES)</div>
+    <div class="meta" style="margin-top:2px">📚 Few-shot VRSBench / NWPU-VHR10 / EarthReason</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">grounding-HBB</span><span class="tag task">detection</span><span class="tag task">ref-seg</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RFT)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2507.21745" target="_blank">Few-shot RLVR (satellite)</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">VLM reasoning (RLVR)</div>
+    <div class="idea">1-shot RLVR transplanted to RS — binary/IoU rewards only, no caption supervision</div>
+    <div class="meta" style="margin-top:2px">📚 1-shot / few-shot rule-based rewards</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM reasoning (RLVR)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2512.23244" target="_blank">ViLaCD-R1</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">VLM change reasoning</div>
+    <div class="idea">SFT+RL multi-image reasoner + mask-guided decoder for semantic change detection</div>
+    <div class="meta" style="margin-top:2px">📚 Block-level bi-temporal inference tasks</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">change-detection</span><span class="tag task">change-desc</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM change reasoning</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2509.23141" target="_blank">Earth-Agent</a></h3><span class="yr">2025 · Shanghai AI Lab/SYSU/Tsinghua</span></div>
+    <div class="meta">LLM-agnostic params · VLM agentic (tools)</div>
+    <div class="idea">MCP-based agent with 104 EO tools across RGB, spectral and product data (ICLR 2026)</div>
+    <div class="meta" style="margin-top:2px">📚 Earth-Bench 248 tasks / 13.7k images</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">agentic-zoom</span><span class="tag task">VQA</span><span class="tag task">geo-reasoning</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic (tools)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">MSI</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2511.20460" target="_blank">ZoomSearch</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">training-free params · VLM agentic (UHR)</div>
+    <div class="idea">Training-free adaptive zoom search for ultra-HR VQA</div>
+    <div class="meta" style="margin-top:2px">📚 —</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">agentic-zoom</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic (UHR)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2509.25654" target="_blank">DescribeEarth</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">VLM region caption</div>
+    <div class="idea">'Describe anything' for RS — object-level detailed localized captioning task</div>
+    <div class="meta" style="margin-top:2px">📚 Geo-DLC object-level description data</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">region-caption</span><span class="tag task">object-attribute-desc</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM region caption</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2503.07588" target="_blank">LRS-VQA token pruning</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">VLM efficient UHR</div>
+    <div class="idea">Text-guided coarse-to-fine token pruning over a dynamic image pyramid for gigapixel RS images</div>
+    <div class="meta" style="margin-top:2px">📚 LRS-VQA benchmark</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">agentic-zoom</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM efficient UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2512.24022" target="_blank">FUSE-RSVLM (MF-RSVLM)</a></h3><span class="yr">2025 · Academic</span></div>
+    <div class="meta">VLM instruct</div>
+    <div class="idea">Multi-feature fusion to fight visual forgetting in deep LLM layers</div>
+    <div class="meta" style="margin-top:2px">📚 —</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2412.02732" target="_blank">Prithvi-EO 2.0</a></h3><span class="yr">2024 · NASA/IBM</span></div>
+    <div class="meta">100M–600M params · MAE</div>
+    <div class="idea">Global HLS temporal stacks; strong flood/burn/crop transfer; TerraTorch ecosystem</div>
+    
+    
+    <div class="tags">
+      <span class="badge production">production</span>
+      
+      <span class="tag par">MAE</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://clay-foundation.github.io/model/" target="_blank">Clay v1.5</a></h3><span class="yr">2024 · Clay Foundation</span></div>
+    <div class="meta">200M params · MAE</div>
+    <div class="idea">Open, sensor-metadata-conditioned embeddings across many sensors</div>
+    
+    
+    <div class="tags">
+      <span class="badge production">production</span>
+      
+      <span class="tag par">MAE</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2403.15356" target="_blank">DOFA</a></h3><span class="yr">2024 · TUM/Zhu Lab</span></div>
+    <div class="meta">300M params · MAE + hypernet</div>
+    <div class="idea">Dynamic weight generation from central wavelength → any band combination</div>
+    
+    
+    <div class="tags">
+      <span class="badge production">production</span>
+      
+      <span class="tag par">MAE + hypernet</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">HSI</span><span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2403.13430" target="_blank">MTP</a></h3><span class="yr">2024 · Wuhan Univ</span></div>
+    <div class="meta">300M params · Multi-task supervised</div>
+    <div class="idea">Multi-task pretraining (seg/det/cls) closes pretrain-downstream gap</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">Multi-task supervised</span>
+      <span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2405.20462" target="_blank">SoftCon</a></h3><span class="yr">2024 · TUM</span></div>
+    <div class="meta">86M–300M params · Soft contrastive</div>
+    <div class="idea">Multi-label-guided soft positives + cross-domain continual pretraining</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">Soft contrastive</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2312.10115" target="_blank">SkySense</a></h3><span class="yr">2024 · Ant/Wuhan</span></div>
+    <div class="meta">2.06B params · Multi-granularity contrastive</div>
+    <div class="idea">Largest multi-modal RS FM of its time; geo-context prototype learning</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">Multi-granularity contrastive</span>
+      <span class="tag mod">RGB</span><span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2306.11029" target="_blank">RemoteCLIP</a></h3><span class="yr">2024 · Multiple</span></div>
+    <div class="meta">300M params · CLIP contrastive</div>
+    <div class="idea">The retrieval workhorse; cheapest RS-VLM to deploy</div>
+    <div class="meta" style="margin-top:2px">📚 17 combined datasets (RET-3 retrieval + DET-10 detection + SEG-4 segmentation, ~165k pairs)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">zero-shot-cls</span><span class="tag task">retrieval</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">CLIP contrastive</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2401.09712" target="_blank">SkyEyeGPT</a></h3><span class="yr">2024 · NWPU</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">Unified RS VL tasks incl. aerial video captioning via one instruction format</div>
+    <div class="meta" style="margin-top:2px">📚 SkyEye-968k unified instruction set</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">video-caption</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2401.16822" target="_blank">EarthGPT</a></h3><span class="yr">2024 · CAS</span></div>
+    <div class="meta">13B params · VLM instruct</div>
+    <div class="idea">Universal multi-sensor RS MLLM — optical, SAR, infrared in one model</div>
+    <div class="meta" style="margin-top:2px">📚 MMRS-1M (1M+ multi-sensor instructions from 34 datasets)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">detection</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">IR</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2311.15826" target="_blank">GeoChat</a></h3><span class="yr">2024 · MBZUAI</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">First grounded RS VLM; oriented-bbox-as-text; the field's reference recipe</div>
+    <div class="meta" style="margin-top:2px">📚 GeoChat-Instruct 318k (built from DOTA, DIOR, FAIR1M, NWPU, RSVQA, …)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">region-caption</span><span class="tag task">grounding-OBB</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2402.02544" target="_blank">LHRS-Bot</a></h3><span class="yr">2024 · Nanjing Univ</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">VGI-enhanced alignment, multi-level vision perceiver, curriculum learning; LHRS-Bench</div>
+    <div class="meta" style="margin-top:2px">📚 LHRS-Align 1.15M (OSM/VGI-mined) + LHRS-Instruct 39.8k + 42k multi-task</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://www.mdpi.com/2072-4292/16/9/1477" target="_blank">RS-LLaVA</a></h3><span class="yr">2024 · KSU</span></div>
+    <div class="meta">7B–13B params · VLM instruct</div>
+    <div class="idea">Joint captioning + QA with a small curated instruction set</div>
+    <div class="meta" style="margin-top:2px">📚 RS-Instructions 7k (UCM, UAV, RSVQA-LR/HR, RSITMD)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2403.20213" target="_blank">VHM (H2RSVLM)</a></h3><span class="yr">2024 · OpenDataLab et al.</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">Versatile AND honest — trained to refuse unanswerable RS questions (hallucination control)</div>
+    <div class="meta" style="margin-top:2px">📚 HqDC-1.4M captions + HqDC-Instruct 30k + RS-Specialized 29.8k + RS-ClsQaGrd 78k</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">counting</span><span class="tag task">honest-refusal</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2403.03790" target="_blank">Popeye</a></h3><span class="yr">2024 · BIT</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">Domain-specialist VLM: unified ship detection across optical + SAR</div>
+    <div class="meta" style="margin-top:2px">📚 MMShip 81k (multi-source ship instructions)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">detection</span><span class="tag task">grounding-HBB</span><span class="tag task">grounding-OBB</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2406.10100" target="_blank">SkySenseGPT</a></h3><span class="yr">2024 · Wuhan Univ</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">Scene-graph generation + relation reasoning for RS</div>
+    <div class="meta" style="margin-top:2px">📚 FIT-RS 1.8M fine-grained relation instructions</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">scene-graph</span><span class="tag task">relation-reasoning</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2407.13596" target="_blank">EarthMarker</a></h3><span class="yr">2024 · BIT</span></div>
+    <div class="meta">7B params · VLM visual-prompt</div>
+    <div class="idea">Visual prompting (boxes/points as input marks) for region- and point-level comprehension</div>
+    <div class="meta" style="margin-top:2px">📚 RSVP-3M (region/point visual-prompt pairs)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">region-caption</span><span class="tag task">point-caption</span><span class="tag task">region-cls</span><span class="tag task">relation-reasoning</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM visual-prompt</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2409.16261" target="_blank">CDChat</a></h3><span class="yr">2024 · MBZUAI</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">LMM fine-tuned specifically for bi-temporal change description</div>
+    <div class="meta" style="margin-top:2px">📚 Change-instruction set from LEVIR-CD + SYSU-CD</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">change-desc</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2410.06234" target="_blank">TEOChat</a></h3><span class="yr">2024 · Stanford (Ermon)</span></div>
+    <div class="meta">7B params · VLM instruct (temporal)</div>
+    <div class="idea">First temporal-sequence EO assistant — QA over image time series</div>
+    <div class="meta" style="margin-top:2px">📚 TEOChatlas 554k (xBD, S2Looking, QFabric, fMoW sequences)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">temporal-QA</span><span class="tag task">change-desc</span><span class="tag task">damage-assessment</span><span class="tag task">grounding-HBB</span><span class="tag task">scene-cls</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct (temporal)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2410.19552" target="_blank">GeoLLaVA</a></h3><span class="yr">2024 · MBZUAI</span></div>
+    <div class="meta">7B params · VLM instruct (temporal)</div>
+    <div class="idea">Efficient PEFT of video-VLMs (Video-LLaVA/LLaVA-NeXT) for temporal change</div>
+    <div class="meta" style="margin-top:2px">📚 ~100k temporal instruction pairs (fMoW-derived)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">temporal-QA</span><span class="tag task">change-desc</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct (temporal)</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2411.01595" target="_blank">RS-MoE</a></h3><span class="yr">2024 · Academic</span></div>
+    <div class="meta">1B–3B params · VLM MoE</div>
+    <div class="idea">First MoE RS-VLM — instruction router + lightweight experts, trainable on one GPU</div>
+    <div class="meta" style="margin-top:2px">📚 RS caption/VQA sets (UCM, Sydney, RSICD, RSVQA)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM MoE</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2411.11904" target="_blank">GeoGround</a></h3><span class="yr">2024 · NTU/SenseTime</span></div>
+    <div class="meta">7B params · VLM grounded</div>
+    <div class="idea">Unifies box AND mask grounding via Text-Mask signal compression — no decoder needed</div>
+    <div class="meta" style="margin-top:2px">📚 refGeo 161k (unified REC data incl. aerial)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">grounding-HBB</span><span class="tag task">grounding-OBB</span><span class="tag task">ref-seg</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2411.09301" target="_blank">LHRS-Bot-Nova</a></h3><span class="yr">2024 · Nanjing Univ</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">Improved alignment via recaptioning + MoE vision perceiver</div>
+    <div class="meta" style="margin-top:2px">📚 LHRS-Align-Recap 1.15M (recaptioned) + enlarged instruction set</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span></div>
+    <div class="tags">
+      <span class="badge production">production</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://ieeexplore.ieee.org/abstract/document/10777289" target="_blank">RingMoGPT</a></h3><span class="yr">2024 · CAS/AIR</span></div>
+    <div class="meta">7B+ params · VLM unified</div>
+    <div class="idea">Unified vision + language + grounded tasks in the RingMo ecosystem</div>
+    <div class="meta" style="margin-top:2px">📚 Large curated corpus (caption/grounding/change; partially proprietary)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">detection</span><span class="tag task">change-desc</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM unified</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2412.05679" target="_blank">RSUniVLM</a></h3><span class="yr">2024 · PKU</span></div>
+    <div class="meta">~1B params · VLM granularity-MoE</div>
+    <div class="idea">Granularity-oriented MoE: image, region AND pixel level in one ~1B model</div>
+    <div class="meta" style="margin-top:2px">📚 Mixed image/region/pixel sets (RSVQA, grounding, seg, change)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">VQA</span><span class="tag task">region-caption</span><span class="tag task">grounding-HBB</span><span class="tag task">ref-seg</span><span class="tag task">change-detection</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM granularity-MoE</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2412.15190" target="_blank">EarthDial</a></h3><span class="yr">2024 · IBM/MBZUAI</span></div>
+    <div class="meta">4B params · VLM instruct</div>
+    <div class="idea">Multi-spectral/temporal/resolution dialogues; the field's largest instruction corpus</div>
+    <div class="meta" style="margin-top:2px">📚 EarthDial-Instruct 11.11M (RGB, MSI, SAR, IR, bi-temporal)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">scene-cls</span><span class="tag task">caption</span><span class="tag task">VQA</span><span class="tag task">grounding-HBB</span><span class="tag task">change-desc</span><span class="tag task">temporal-QA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">IR</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2212.14532" target="_blank">Scale-MAE</a></h3><span class="yr">2023 · Berkeley/BAIR</span></div>
+    <div class="meta">307M params · MAE</div>
+    <div class="idea">GSD-aware pos-encoding + Laplacian pyramid decoder for scale invariance</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">MAE</span>
+      <span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2302.04476" target="_blank">GFM</a></h3><span class="yr">2023 · UCF/Amazon</span></div>
+    <div class="meta">86M params · Continual distill</div>
+    <div class="idea">Continual pretraining from ImageNet beats from-scratch at fraction of compute</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">Continual distill</span>
+      <span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2311.00566" target="_blank">CROMA</a></h3><span class="yr">2023 · McGill</span></div>
+    <div class="meta">300M params · Contrastive+MAE</div>
+    <div class="idea">Contrastive SAR-optical alignment + cross-modal reconstruction</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">Contrastive+MAE</span>
+      <span class="tag mod">SAR</span><span class="tag mod">MSI</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2311.07113" target="_blank">SpectralGPT</a></h3><span class="yr">2023 · CAS</span></div>
+    <div class="meta">600M params · Generative MAE</div>
+    <div class="idea">3D spatial-spectral token generation for spectral imagery</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">Generative MAE</span>
+      <span class="tag mod">MSI</span><span class="tag mod">HSI</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2304.14065" target="_blank">Presto</a></h3><span class="yr">2023 · NASA Harvest</span></div>
+    <div class="meta">0.4M params · MAE (pixel-TS)</div>
+    <div class="idea">Pixel-timeseries FM; extreme efficiency for crop/land tasks</div>
+    
+    
+    <div class="tags">
+      <span class="badge production">production</span>
+      
+      <span class="tag par">MAE (pixel-TS)</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Weather</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2307.15266" target="_blank">RSGPT</a></h3><span class="yr">2023 · Academic</span></div>
+    <div class="meta">7B params · VLM instruct</div>
+    <div class="idea">Pioneer RS conversational model; proved instruction tuning works on RS</div>
+    <div class="meta" style="margin-top:2px">📚 RSICap (2.5k human-annotated captions)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">caption</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2306.11300" target="_blank">GeoRSCLIP</a></h3><span class="yr">2023 · Om AI/academic</span></div>
+    <div class="meta">300M params · CLIP contrastive</div>
+    <div class="idea">Largest RS image-text pretraining corpus of its time</div>
+    <div class="meta" style="margin-top:2px">📚 RS5M (5M image-text pairs)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">zero-shot-cls</span><span class="tag task">retrieval</span></div>
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">CLIP contrastive</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2207.08051" target="_blank">SatMAE</a></h3><span class="yr">2022 · Stanford</span></div>
+    <div class="meta">307M params · MAE</div>
+    <div class="idea">MAE adapted to multispectral + temporal Sentinel-2; band-group tokenization</div>
+    
+    
+    <div class="tags">
+      <span class="badge foundational">foundational</span>
+      
+      <span class="tag par">MAE</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Temporal</span>
+    </div>
+   </div><!--/pre:cards--></div>
+  <div class="timeline" id="timeline"><!--pre:timeline--><h2 class='display'>Evolution timeline</h2>
+    <div class="tl-row"><div class="tl-year">2026</div>
+    <div class="tl-items"><span class="tl-item">TerraFlow</span><span class="tl-item">GeoSANE</span><span class="tl-item">GeoMeld-FM</span><span class="tl-item">FLORO</span><span class="tl-item">EarthVL</span><span class="tl-item">GeoReason</span><span class="tl-item">GeoEyes</span><span class="tl-item">RemoteShield</span><span class="tl-item">MaRS</span><span class="tl-item">AlignJEPA</span><span class="tl-item">HyperSAM</span><span class="tl-item">T-JEPA</span><span class="tl-item">UniFlow-RS</span><span class="tl-item">GeoSolver</span><span class="tl-item">TerraScope</span><span class="tl-item">MLRS (More with Less)</span><span class="tl-item">RS-HyRe-R1</span><span class="tl-item">GeoReason-Seg</span><span class="tl-item">FaithRS</span><span class="tl-item">ReDiS</span><span class="tl-item">FloodVLM-Pix</span><span class="tl-item">TerraAgent</span><span class="tl-item">GeoScope</span><span class="tl-item">DisasterAgent</span></div></div>
+    <div class="tl-row"><div class="tl-year">2025</div>
+    <div class="tl-items"><span class="tl-item">Copernicus-FM</span><span class="tl-item">TerraMind</span><span class="tl-item">Galileo</span><span class="tl-item">AlphaEarth Foundations</span><span class="tl-item">OlmoEarth</span><span class="tl-item">GeoPix</span><span class="tl-item">GeoPixel</span><span class="tl-item">Falcon (RS)</span><span class="tl-item">DOFA-CLIP</span><span class="tl-item">EagleVision</span><span class="tl-item">OmniGeo</span><span class="tl-item">SegEarth-R1</span><span class="tl-item">EarthGPT-X</span><span class="tl-item">TinyRS-R1</span><span class="tl-item">GeoLLaVA-8K</span><span class="tl-item">EarthMind</span><span class="tl-item">RemoteReasoner</span><span class="tl-item">GeoVLM-R1</span><span class="tl-item">RSThinker</span><span class="tl-item">ZoomEarth</span><span class="tl-item">GeoZero</span><span class="tl-item">GeoViS</span><span class="tl-item">SkyMoE</span><span class="tl-item">SegEarth-R2</span><span class="tl-item">FlexiMo</span><span class="tl-item">AgriFM</span><span class="tl-item">SkySense V2</span><span class="tl-item">MAPEX</span><span class="tl-item">RemoteSAM</span><span class="tl-item">GeoLink</span><span class="tl-item">RAMEN</span><span class="tl-item">Geo-R1</span><span class="tl-item">Few-shot RLVR (satellite)</span><span class="tl-item">ViLaCD-R1</span><span class="tl-item">Earth-Agent</span><span class="tl-item">ZoomSearch</span><span class="tl-item">DescribeEarth</span><span class="tl-item">LRS-VQA token pruning</span><span class="tl-item">FUSE-RSVLM (MF-RSVLM)</span></div></div>
+    <div class="tl-row"><div class="tl-year">2024</div>
+    <div class="tl-items"><span class="tl-item">Prithvi-EO 2.0</span><span class="tl-item">Clay v1.5</span><span class="tl-item">DOFA</span><span class="tl-item">MTP</span><span class="tl-item">SoftCon</span><span class="tl-item">SkySense</span><span class="tl-item">RemoteCLIP</span><span class="tl-item">SkyEyeGPT</span><span class="tl-item">EarthGPT</span><span class="tl-item">GeoChat</span><span class="tl-item">LHRS-Bot</span><span class="tl-item">RS-LLaVA</span><span class="tl-item">VHM (H2RSVLM)</span><span class="tl-item">Popeye</span><span class="tl-item">SkySenseGPT</span><span class="tl-item">EarthMarker</span><span class="tl-item">CDChat</span><span class="tl-item">TEOChat</span><span class="tl-item">GeoLLaVA</span><span class="tl-item">RS-MoE</span><span class="tl-item">GeoGround</span><span class="tl-item">LHRS-Bot-Nova</span><span class="tl-item">RingMoGPT</span><span class="tl-item">RSUniVLM</span><span class="tl-item">EarthDial</span></div></div>
+    <div class="tl-row"><div class="tl-year">2023</div>
+    <div class="tl-items"><span class="tl-item">Scale-MAE</span><span class="tl-item">GFM</span><span class="tl-item">CROMA</span><span class="tl-item">SpectralGPT</span><span class="tl-item">Presto</span><span class="tl-item">RSGPT</span><span class="tl-item">GeoRSCLIP</span></div></div>
+    <div class="tl-row"><div class="tl-year">2022</div>
+    <div class="tl-items"><span class="tl-item">SatMAE</span></div></div><!--/pre:timeline--></div>
 </section>
 
 <section id="roadmap" class="tab">
-  <div class="tab-head"><h2>Learning roadmap</h2><p>Nine phases, about 10–16 weeks part-time: the vision track, then the vision-language track (start with the <a href="anatomy.html">Anatomy explainer</a>), then convergence. Ticks are saved in this browser. Full detail in <code>01-roadmap/roadmap.md</code>.</p></div>
+  <div class="tab-head"><h2>Learning roadmap</h2><p>Nine phases, about 10–16 weeks part-time: the vision track, then the vision-language track (start with the <a href="anatomy.html">Anatomy explainer</a>), then convergence. Ticks are saved in this browser. Full detail in <a href="https://github.com/Rupesh4604/Awesome-Geospatial-Vision-Language-Foundation-Models/blob/main/01-roadmap/roadmap.md" target="_blank" rel="noopener"><code>01-roadmap/roadmap.md</code></a>.</p></div>
   <div class="rm-top" id="rmtop"></div>
   <div id="phases"></div>
 </section>
 
 <section id="gaps" class="tab">
-  <div class="tab-head"><h2>Next-gen gap map</h2><p>14 open problems from GEO-Bench-2, PANGAEA, RSMMVP and the 2025–26 literature (evidence refreshed Nov 2026). Where two or three gaps meet, there's a design candidate. Working file: <code>04-next-gen/gap-map.md</code>.</p></div>
+  <div class="tab-head"><h2>Next-gen gap map</h2><p>14 open problems from GEO-Bench-2, PANGAEA, RSMMVP and the 2025–26 literature (evidence refreshed Nov 2026). Where two or three gaps meet, there's a design candidate. Working file: <a href="https://github.com/Rupesh4604/Awesome-Geospatial-Vision-Language-Foundation-Models/blob/main/04-next-gen/gap-map.md" target="_blank" rel="noopener"><code>04-next-gen/gap-map.md</code></a>.</p></div>
   <div id="gaplist"></div>
 </section>
 
 <section id="bench" class="tab">
-  <div class="tab-head"><h2>Benchmarks</h2><p>Seed data compiled from papers; verify before citing and extend via <code>03-registry/leaderboard.json</code>. The adaptation protocol changes who wins, so read every leaderboard with its protocol attached. Eval tooling: <a href="https://github.com/ServiceNow/geo-bench" target="_blank">GEO-Bench</a> · <a href="https://github.com/VMarsocci/pangaea-bench" target="_blank">PANGAEA</a> · <a href="https://github.com/torchgeo/terratorch" target="_blank">TerraTorch</a> · <a href="https://github.com/The-AI-Alliance/GEO-Bench-VLM" target="_blank">GEOBench-VLM</a> · <a href="https://github.com/open-compass/VLMEvalKit" target="_blank">VLMEvalKit</a> · <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank">lmms-eval</a>.</p></div>
+  <div class="tab-head"><h2>Benchmarks</h2><p>Seed data compiled from papers; verify before citing and extend via <a href="https://github.com/Rupesh4604/Awesome-Geospatial-Vision-Language-Foundation-Models/blob/main/03-registry/leaderboard.json" target="_blank" rel="noopener"><code>03-registry/leaderboard.json</code></a>. The adaptation protocol changes who wins, so read every leaderboard with its protocol attached. Eval tooling: <a href="https://github.com/ServiceNow/geo-bench" target="_blank">GEO-Bench</a> · <a href="https://github.com/VMarsocci/pangaea-bench" target="_blank">PANGAEA</a> · <a href="https://github.com/torchgeo/terratorch" target="_blank">TerraTorch</a> · <a href="https://github.com/The-AI-Alliance/GEO-Bench-VLM" target="_blank">GEOBench-VLM</a> · <a href="https://github.com/open-compass/VLMEvalKit" target="_blank">VLMEvalKit</a> · <a href="https://github.com/EvolvingLMMs-Lab/lmms-eval" target="_blank">lmms-eval</a>.</p></div>
   <div class="filters" id="bfilters">
     <span class="chip on" data-b="all">All</span>
     <span class="chip" data-b="vision">Vision FM</span>
@@ -235,19 +1498,6 @@
   <div class="bgrid" id="benchlist"></div>
 </section>
 
-<section id="workflow" class="tab">
-  <div class="tab-head"><h2>Workflow</h2><p>How this repo is meant to be used, from learning to a prototype.</p></div>
-  <div class="flow">
-    <div class="step"><div class="num">1</div><h3>Learn</h3><p>Work through the roadmap phases. Vision track (1–5) → VLM track (5b–5d) → convergence (6). Start VLM concepts at the <a href="anatomy.html" style="color:var(--accent)">Anatomy page</a>.</p></div>
-    <div class="step"><div class="num">2</div><h3>Dissect papers</h3><p>Per key paper: copy <code>02-papers/TEMPLATE.md</code>, fill the 5 layers. For VLMs, also fill the model's row in the <a href="matrix.html" style="color:var(--accent)">Comparison Matrix</a> — predict the three slots from the abstract, then correct after reading.</p></div>
-    <div class="step"><div class="num">3</div><h3>Track landscape</h3><p>New model drops → add to <code>03-registry/models.json</code> → this page updates automatically (single source of truth). Ask Claude for a weekly arXiv/HF scan.</p></div>
-    <div class="step"><div class="num">4</div><h3>Map gaps</h3><p>Each dissection's "next-gen implications" feeds <code>04-next-gen/gap-map.md</code>. Look for intersecting gaps — the convergence thesis (G10+G11+G12) lives there.</p></div>
-    <div class="step"><div class="num">5</div><h3>Design</h3><p>Draft an architecture spec targeting 2–3 gaps. Design review with Claude's <code>rs-dl-architect</code> skill: tokenization, objective, eval plan.</p></div>
-    <div class="step"><div class="num">6</div><h3>Prototype & evaluate</h3><p>Smallest viable version. Vision: GEO-Bench-2 subset, linear probe + LoRA. VLM: LHRS-Bench + RSMMVP probes + grounding IoU, against a frontier generalist baseline.</p></div>
-  </div>
-  <div class="note"><b>Evaluation discipline:</b> linear-probe before fine-tune · few-shot scaling at 100/1k/10k labels · cross-<i>region</i> hold-outs · DINOv3 baseline for vision, GPT-4o-class baseline for VLMs · report grounding IoU separately from text metrics · probe hallucination explicitly · for reasoning models, check answer–grounding consistency (AESP), not just accuracy.</div>
-  <div class="note"><b>Companion collections:</b> <a href="https://github.com/IRIP-BUAA/A-Survey-on-Remote-Sensing-Foundation-Models-From-Vision-to-Multimodality" target="_blank" style="color:var(--accent)">RSFM survey: vision → multimodality (IRIP-BUAA)</a> · <a href="https://github.com/Jack-bo1220/Awesome-Remote-Sensing-Foundation-Models" target="_blank" style="color:var(--accent)">Awesome-RSFMs</a> · <a href="https://github.com/ZhanYang-nwpu/Awesome-Remote-Sensing-Multimodal-Large-Language-Model" target="_blank" style="color:var(--accent)">RS-MLLM survey</a> · <a href="https://github.com/Chen-Yang-Liu/Awesome-RS-SpatioTemporal-VLMs" target="_blank" style="color:var(--accent)">Spatio-temporal RS-VLMs</a> · <a href="https://github.com/VisionXLab/Awesome-RS-VL-Data" target="_blank" style="color:var(--accent)">RS-VL datasets</a> · <a href="https://github.com/satellite-image-deep-learning/techniques" target="_blank" style="color:var(--accent)">satellite-image-deep-learning</a>. Full list in the README.</div>
-</section>
 </main>
 
 <script>
@@ -566,7 +1816,7 @@ function gaps(){
   });
 }
 
-// ---------- tabs (deep-linkable: #landscape #roadmap #gaps #bench #workflow) ----------
+// ---------- tabs (deep-linkable: #landscape #roadmap #gaps #bench) ----------
 const TABS=[...document.querySelectorAll(".tabs a[data-tab]")];
 function showTab(id,push){
   if(!TABS.some(t=>t.dataset.tab===id))id="landscape";

@@ -1,0 +1,9 @@
+# Only the three designed pages, their assets and the registry JSON are served.
+exclude:
+  - README.md
+  - 01-roadmap
+  - 04-next-gen
+  - notes
+  - scripts
+  - .claude
+  - .gitignore
