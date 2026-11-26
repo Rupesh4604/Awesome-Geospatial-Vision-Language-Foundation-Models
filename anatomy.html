@@ -131,7 +131,7 @@
 <section class="sec" id="slots">
 <div class="sec-eyebrow">01 · Mental model</div>
 <h2>Three slots, <em>every paper</em></h2>
-<p class="lead">File every paper into these three slots and the literature stops feeling like a zoo. When you read a new RS-VLM paper, ask only: what changed in each slot compared with LLaVA-1.5?</p>
+<p class="lead">Any RS-VLM can be described by three slots. The useful question for each new model is what changed in each slot compared with LLaVA-1.5.</p>
 <div class="axes">
   <div class="axis a">
     <div class="letter">A</div><div class="q">Slot A · Vision encoder</div>
@@ -148,7 +148,7 @@
   <div class="axis c">
     <div class="letter">C</div><div class="q">Slot C · Grounding</div>
     <h3>What grounds the output?</h3>
-    <p>How does language connect back to space? This is where RS-VLMs genuinely innovate: from coordinates written as plain text, to special tokens that trigger a mask decoder, to agentic zoom loops.</p>
+    <p>How does language connect back to space? This is where RS-VLMs differ most: from coordinates written as plain text, to special tokens that trigger a mask decoder, to agentic zoom loops.</p>
     <div class="opts"><span class="opt def">none (caption/VQA)</span><span class="opt">bbox-as-text (GeoChat)</span><span class="opt">&lt;SEG&gt; → mask decoder (GeoPixel, TerraScope)</span><span class="opt">attention prompting (EarthMind)</span><span class="opt">agentic search (GeoViS/GeoEyes)</span></div>
   </div>
 </div>
@@ -167,7 +167,7 @@
 <section class="sec" id="deep">
 <div class="sec-eyebrow">03 · Deep-dives</div>
 <h2>Inside each <em>stage</em></h2>
-<p class="lead">Open the stage you're stuck on. The first one is open to start.</p>
+<p class="lead">Open a stage for the details.</p>
 <details open><summary><span class="slot a">Slot A</span>Patchify & the vision encoder</summary><div class="dd">
 A ViT splits the image into 14×14-px patches: 336/14 = 24 → <code>24×24 = 576 patch tokens</code>, each projected to a 1024-d vector, giving <code>[B, 576, 1024]</code>. Positional embeddings add location; ~24 transformer layers mix information globally.<br><br>
 <b>Why this matters for RS:</b> a 10k×10k scene resized to 336px makes a car smaller than one patch — it simply ceases to exist for the model. Fixes: AnyRes tiling (encode crops separately, concat tokens), or agentic zooming. Also note CLIP was contrastively trained to match captions — it keeps <i>what</i> is in the image, discards <i>where</i> and <i>how many</i>. That bias is inherited by every downstream RS-VLM (measured by RSMMVP).
@@ -199,7 +199,7 @@ CLIP expects 3 channels; Sentinel-2 has 13. Most "multi-sensor" RS-VLMs quietly 
 <section class="sec" id="quiz">
 <div class="sec-eyebrow">04 · Check yourself</div>
 <h2>Four questions to <em>test the model</em></h2>
-<p class="lead">If you can answer these without scrolling up, the three-slot model has stuck.</p>
+<p class="lead">Four questions that apply the three-slot model.</p>
 <div class="checks">
 <div class="check"><span class="qn">Q1</span><div>A 7B RS-VLM writes bounding boxes as text. After you LoRA-fine-tune it on your captioning data, grounding degrades but captions improve. Which slot broke, and why?</div></div>
 <div class="check"><span class="qn">Q2</span><div>You need referring segmentation ("mask the flooded fields west of the bridge") on 8k×8k imagery. Which Slot C mechanism and which resolution strategy do you pick, and what data do you need?</div></div>

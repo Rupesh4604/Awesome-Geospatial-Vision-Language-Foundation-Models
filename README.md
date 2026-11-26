@@ -250,7 +250,7 @@ Other lists worth following. This repo focuses on the GeoFM ↔ RS-VLM convergen
 
 ## The three-slot mental model
 
-Every RS-VLM is three design choices — file each paper into these slots and the literature stops feeling like a zoo:
+Every RS-VLM comes down to three design choices:
 
 1. **Slot A — what encodes the pixels:** CLIP/SigLIP ViT (default, inherits CLIP-blindness), DINOv2, GeoFM encoders (the frontier move), or multi-encoder fusion.
 2. **Slot B — what bridges to the LLM:** MLP projector (LLaVA default), Q-Former/resampler, cross-modal fusion modules.
