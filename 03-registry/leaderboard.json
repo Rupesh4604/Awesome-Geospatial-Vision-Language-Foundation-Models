@@ -1,6 +1,6 @@
 {
   "updated": "2026-11-16",
-  "note": "Seed data compiled from papers/abstracts — verify against original papers before citing. Community corrections welcome.",
+  "note": "Results as reported in each paper. Code, dataset and leaderboard links point to the authors' official pages.",
   "benchmarks": [
     {
       "name": "GEO-Bench-2",
@@ -13,7 +13,9 @@
         "Clay"
       ],
       "finding": "No single GeoFM dominates across tasks; EO-pretrained models beat natural-image models on multispectral tasks, but DINOv3-class baselines stay competitive on RGB.",
-      "link": "https://hf.co/papers/2511.15658"
+      "link": "https://hf.co/papers/2511.15658",
+      "code": "https://github.com/The-AI-Alliance/GEO-Bench-2",
+      "leaderboard": "https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard"
     },
     {
       "name": "PANGAEA",
@@ -24,7 +26,8 @@
         "varies by domain; FLORO reports strong results with a small pretraining set"
       ],
       "finding": "Frozen-encoder rankings differ sharply from fine-tuned rankings — adaptation protocol changes who wins.",
-      "link": "https://arxiv.org/abs/2412.04204"
+      "link": "https://arxiv.org/abs/2412.04204",
+      "code": "https://github.com/VMarsocci/pangaea-bench"
     },
     {
       "name": "LHRS-Bench",
@@ -35,7 +38,9 @@
         "LHRS-Bot-Nova (among open RS models at release)"
       ],
       "finding": "Small (108 images) — treat as a probe, not a ranking; contamination with common RS training sets is a real risk.",
-      "link": "https://arxiv.org/abs/2402.02544"
+      "link": "https://arxiv.org/abs/2402.02544",
+      "code": "https://github.com/NJU-LHRS/LHRS-Bot",
+      "dataset": "https://huggingface.co/datasets/PumpkinCat/LHRS_Data/tree/main/LHRS-Bench"
     },
     {
       "name": "EarthMind-Bench",
@@ -46,7 +51,9 @@
         "EarthMind-4B (reported to surpass GPT-4o)"
       ],
       "finding": "SAR subsets crush RGB-trained models: e.g. reported grounding-style scores EarthMind 13.6 vs GeoChat 2.6 (SAR) — the sensor gap is bigger than the model gap.",
-      "link": "https://arxiv.org/abs/2506.01667"
+      "link": "https://arxiv.org/abs/2506.01667",
+      "code": "https://github.com/shuyansy/EarthMind",
+      "dataset": "https://huggingface.co/datasets/sy1998/EarthMind-Bench"
     },
     {
       "name": "RSMMVP",
@@ -57,7 +64,8 @@
         "none — designed to expose failures"
       ],
       "finding": "RS MLLMs fail systematically on spatial/counting probes; the bottleneck is the CLIP-class encoder (Slot A), not the LLM.",
-      "link": "https://arxiv.org/abs/2503.15816"
+      "link": "https://arxiv.org/abs/2503.15816",
+      "dataset": "https://huggingface.co/datasets/IVUlab/RSMMVP"
     },
     {
       "name": "VRSBench / GeoChat-Bench",
@@ -68,27 +76,27 @@
         "rotates with each release"
       ],
       "finding": "Grounding IoU and text metrics diverge — always report both; many instruction sets share source data with these benchmarks (contamination).",
-      "link": "https://arxiv.org/abs/2406.12384"
+      "link": "https://arxiv.org/abs/2406.12384",
+      "code": "https://github.com/lx709/VRSBench",
+      "dataset": "https://huggingface.co/datasets/xiang709/VRSBench"
     },
     {
       "name": "GEOBench-VLM",
       "year": 2024,
       "track": "vlm",
       "measures": "31 geospatial sub-tasks for VLMs — scene understanding, counting, detection, localization, segmentation, temporal analysis",
-      "leaders": [
-        "not yet tracked here — see the leaderboard in the official repo"
-      ],
+      "leaders": [],
       "finding": "Became the default OOD check for RS-VLMs in 2026 (e.g. MLRS reports first place on zero-shot detection). Generalist VLMs stay competitive, which is the key point.",
-      "link": "https://arxiv.org/abs/2411.19325"
+      "link": "https://arxiv.org/abs/2411.19325",
+      "code": "https://github.com/The-AI-Alliance/GEO-Bench-VLM",
+      "dataset": "https://huggingface.co/datasets/aialliance/GEOBench-VLM"
     },
     {
       "name": "XLRS-Bench",
       "year": 2025,
       "track": "vlm",
       "measures": "Ultra-high-resolution RS imagery (thousands of px per side) — perception and reasoning sub-tasks",
-      "leaders": [
-        "not yet tracked here"
-      ],
+      "leaders": [],
       "finding": "Directly measures G13 (resolution vs context). Token-pruning, zoom-search and program-execution methods (LRS-VQA, ZoomSearch, GeoScope) all target this regime.",
       "link": "https://arxiv.org/abs/2503.23771"
     },
@@ -101,29 +109,31 @@
         "TerraScope (authors' report)"
       ],
       "finding": "Moves VLM eval from 'is the answer right' to quantities that have to come from masks. New, so it has a single-source result so far.",
-      "link": "https://arxiv.org/abs/2603.19039"
+      "link": "https://arxiv.org/abs/2603.19039",
+      "code": "https://github.com/shuyansy/Earth-Observation-VLMs",
+      "dataset": "https://huggingface.co/datasets/sy1998/TerraScope-Bench"
     },
     {
       "name": "Earth-Bench / ThinkGeo",
       "year": 2025,
       "track": "agent",
       "measures": "Tool-augmented agent tasks: multi-step EO workflows over RGB, spectral and product data (Earth-Bench: 248 tasks, 104 tools)",
-      "leaders": [
-        "not yet tracked here"
-      ],
+      "leaders": [],
       "finding": "Agent benchmarks score how tools are chosen and chained, not perception alone. Results depend heavily on the LLM backbone (GPT-5/Gemini vs open models).",
-      "link": "https://arxiv.org/abs/2509.23141"
+      "link": "https://arxiv.org/abs/2509.23141",
+      "code": "https://github.com/opendatalab/Earth-Agent",
+      "dataset": "https://huggingface.co/datasets/Sssunset/Earth-Bench"
     },
     {
       "name": "GeoDisaster",
       "year": 2026,
       "track": "agent",
       "measures": "Operational disaster geo-intelligence: 2,921 verified instances, 43 question types, orchestrated agents",
-      "leaders": [
-        "not yet tracked here"
-      ],
+      "leaders": [],
       "finding": "Tests tool-grounded, evidence-backed decisions rather than captioning.",
-      "link": "https://arxiv.org/abs/2606.17246"
+      "link": "https://arxiv.org/abs/2606.17246",
+      "code": "https://github.com/VIMAGE-IITB/GeoDisaster",
+      "dataset": "https://huggingface.co/datasets/vimageiitb/GeoDisaster"
     },
     {
       "name": "AESP (answer-grounding consistency)",
@@ -134,16 +144,15 @@
         "none — diagnostic"
       ],
       "finding": "Right answers with unsupported grounding are common. Pairs with FaithRS / GeoSolver on G14 faithfulness.",
-      "link": "https://arxiv.org/abs/2610.13636"
+      "link": "https://arxiv.org/abs/2610.13636",
+      "code": "https://github.com/pingggg516/AESP-Evaluation"
     },
     {
       "name": "RRS-10K",
       "year": 2026,
       "track": "vlm",
       "measures": "Rare-scene RS interpretation (10,738 military-related images), multitask",
-      "leaders": [
-        "not yet tracked here"
-      ],
+      "leaders": [],
       "finding": "Existing benchmarks are dominated by common urban/rural scenes, so long-tail performance goes unmeasured.",
       "link": "https://arxiv.org/abs/2607.24810"
     },
@@ -152,20 +161,17 @@
       "year": 2026,
       "track": "vlm",
       "measures": "VLM understanding of remote-sensing video: motion, actions, interactions, scene evolution",
-      "leaders": [
-        "not yet tracked here"
-      ],
+      "leaders": [],
       "finding": "Opens a video axis that single-image and sparse-temporal benchmarks miss.",
-      "link": "https://arxiv.org/abs/2608.02039"
+      "link": "https://arxiv.org/abs/2608.02039",
+      "code": "https://github.com/HongjieZhou0329/RSVideo"
     },
     {
       "name": "VHR-Bench",
       "year": 2026,
       "track": "vision",
       "measures": "GeoFMs transferred to very-high-resolution EO imagery (individual buildings and roads)",
-      "leaders": [
-        "not yet tracked here"
-      ],
+      "leaders": [],
       "finding": "Most GeoFMs pretrain at ≥10 m GSD. This is a direct test of G4 (scale/GSD generalization).",
       "link": "https://arxiv.org/abs/2611.08003"
     },

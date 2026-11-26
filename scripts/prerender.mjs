@@ -71,6 +71,27 @@ function renderTimeline() {
     <div class="tl-items">${byYear[y].map(n=>`<span class="tl-item">${esc(n)}</span>`).join("")}</div></div>`).join("");
 }
 
+const TRACK_LBL = { vision: "Vision track", vlm: "VLM track", agent: "Agents" };
+const TRACK_CLS = { vision: "production", vlm: "vlmb", agent: "agentb" };
+
+// Same template as bench() in index.html with the "All" track selected.
+function renderBench() {
+  return BENCH.map((b) => {
+    const t = b.track || "vision";
+    const leaders = (b.leaders || []).filter(Boolean);
+    const unknown = leaders.every((l) => /^none/i.test(l));
+    const links = [["Paper", b.link], ["Code", b.code], ["Dataset", b.dataset], ["Leaderboard", b.leaderboard]].filter((x) => x[1]);
+    return `<article class="bench">
+     <div class="bh"><h3><a href="${esc(b.link)}" target="_blank">${esc(b.name)}</a><span class="yr">${esc(b.year)}</span></h3>
+     <span class="badge ${TRACK_CLS[t] || "production"}">${esc(TRACK_LBL[t] || t)}</span></div>
+     <div class="measures">${esc(b.measures)}</div>
+     ${leaders.length ? `<div class="lead">Reported leaders: <b class="${unknown ? "none" : ""}">${leaders.map(esc).join(" · ")}</b></div>` : ""}
+     <div class="find">${esc(b.finding)}</div>
+     <div class="links">${links.map(([l, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${l} ↗</a>`).join("")}</div>
+   </article>`;
+  }).join("");
+}
+
 function renderUpd() {
   return models.updated
     ? esc("Registry updated " + models.updated + " · " + models.models.length + " models")
@@ -95,6 +116,7 @@ fill("upd", updHtml);
 fill("stats", statsHtml);
 fill("cards", cardsHtml);
 fill("timeline", timelineHtml);
+fill("bench", renderBench());
 
 fs.writeFileSync(indexPath, html, "utf8");
 const years = new Set(MODELS.map((m) => m.year)).size;
