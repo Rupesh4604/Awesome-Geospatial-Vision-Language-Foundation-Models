@@ -299,3 +299,7 @@ Two standing lessons: (1) generalists inherit no EO physics — multispectral/SA
 ## Contributing
 
 PRs welcome — especially: new models added to [`03-registry/models.json`](03-registry/models.json) (the dashboard reads it directly), corrections to the [Comparison Matrix](matrix.html) slots, and verified benchmark numbers in [`03-registry/leaderboard.json`](03-registry/leaderboard.json). Please include a paper/code link for every claim. After editing `03-registry/models.json` or `leaderboard.json`, run `node scripts/prerender.mjs` so the dashboard's HTML (what search engines read) matches the registry.
+
+---
+
+Maintained by [Rupesh Mediboyina](https://rupeshmediboyina.dev/).

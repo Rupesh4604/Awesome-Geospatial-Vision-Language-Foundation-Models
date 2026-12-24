@@ -180,6 +180,13 @@ html.dark .brand em { font-style: normal; }
 .site-links a[aria-current="page"] { color: var(--ac); font-weight: 600; }
 [data-theme-slot] { display: contents; }
 
+/* shared site footer */
+.site-footer {
+  max-width: 1400px; margin: 0 auto; padding: 24px 32px 32px;
+  border-top: 1px solid var(--border); color: var(--muted); font-size: 14px;
+}
+.site-footer a { color: var(--accent); }
+
 /* page intro under the header */
 .page-head { max-width: 1400px; margin: 0 auto; padding: 40px 32px 8px; }
 .page-head h1 { margin: 0; }
