@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paper Network — GeoFM Lab</title>
+<link rel="stylesheet" href="theme.css">
+<script>try{if(localStorage.getItem("geofm-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+  :root{--lo:#86b8b2;--hi:#0b4a46}
+  html.dark{--lo:#33706a;--hi:#b4ebe4}
+  html,body{height:100%;margin:0}
+  body{display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:14px/1.45 var(--font-sans);overflow:hidden}
+  header{background-clip:border-box;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf)}
+  header b{font-family:var(--font-display);font-weight:400;font-size:21px}
+  header a{color:var(--ac);text-decoration:none}
+  input,select,button{font:inherit;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;padding:5px 10px}
+  input[type=search]{flex:1;min-width:180px;max-width:420px}
+  main{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 340px}
+  @media(max-width:1100px){main{grid-template-columns:190px minmax(0,1fr) 240px}}
+  #list,#side{overflow:auto;background:var(--sf)}
+  #list{border-right:1px solid var(--ln)}
+  #side{border-left:1px solid var(--ln);padding:14px;box-sizing:border-box}
+  #list button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--ln);border-radius:0;padding:9px 12px}
+  #list button[aria-current=true]{background:var(--tint);box-shadow:inset 3px 0 0 var(--ac)}
+  #list span.sub,#list b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #list button:hover,#side .row:hover{background:var(--sf-2)}
+  .sub{color:var(--mu);font-size:12px}
+  #stage{position:relative;min-height:0;background:var(--bg)}
+  canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+  #legend{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mu);pointer-events:none}
+  #ramp{width:200px;height:9px;border-radius:5px;background:linear-gradient(90deg,var(--lo),var(--hi))}
+  #side h2{font-size:16px;margin:0 0 8px;line-height:1.3}
+  #side h4{margin:16px 0 4px;font-size:12px;color:var(--mu);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  #side a{color:var(--ac)}
+  .tags{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+  .tag{padding:2px 9px;border-radius:999px;border:1px solid var(--ln);background:var(--sf);font-size:12px;line-height:18px}
+  button.tag{cursor:pointer}
+  button.tag:hover{border-color:var(--ac);color:var(--ac)}
+  span.tag{background:var(--sf-2);color:var(--i2)}
+  .back{border:0;padding:0;background:none;color:var(--ac);cursor:pointer;margin-bottom:8px}
+  #more summary{cursor:pointer;color:var(--ac);font-size:12px}
+  #zoom{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:4px}
+  #zoom button{width:32px;height:32px;padding:0;font-size:17px;cursor:pointer}
+  #side .row{display:block;width:100%;text-align:left;margin:3px 0}
+  @media(max-width:680px){body{overflow:auto}main{display:flex;flex-direction:column;flex:none}#stage{order:-1;flex:none}#stage{height:70vh}#list{max-height:40vh}#side{border-left:0}}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">← Dashboard</a><b>Paper network</b>
+  <input type="search" id="q" aria-label="Search papers" placeholder="Search title, author, domain or dataset">
+  <label>Blobs <select id="group"><option value="domain">by domain</option><option value="team">by author team</option></select></label>
+  <button id="reset">Reset view</button>
+  <span data-theme-slot style="margin-left:auto"></span>
+</header>
+<main>
+  <nav id="list" aria-label="Papers, most cited first"></nav>
+  <div id="stage">
+    <canvas id="cv" aria-label="Bubble graph of papers; the list on the left holds the same papers"></canvas>
+    <div id="legend">Bubble size: citations · line: similar papers<div id="ramp"></div><span id="years"></span></div>
+    <div id="zoom"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+  </div>
+  <aside id="side"></aside>
+</main>
+<script>
+const $=id=>document.getElementById(id), cv=$("cv"), ctx=cv.getContext("2d");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+let D,P,near,view={k:1,x:0,y:0},sel=null,hover=null,filter=null,drag=null,minY,maxY;
+const mode=()=>$("group").value;
+const at=p=>p[mode()+"XY"], rad=p=>mode()==="domain"?p.rDomain:p.rTeam;
+const short=p=>(p.authors.length?p.authors[0].split(" ").pop():p.name)+", "+p.year;
+let ext;
+function bounds(){
+  const c=D.papers.map(p=>[...at(p),rad(p)]).concat(D.blobs[mode()].map(b=>[b.x,b.y,b.r]));
+  const x0=Math.min(...c.map(q=>q[0]-q[2])),x1=Math.max(...c.map(q=>q[0]+q[2])),y0=Math.min(...c.map(q=>q[1]-q[2])),y1=Math.max(...c.map(q=>q[1]+q[2]));
+  ext={x:(x0+x1)/2,y:(y0+y1)/2,w:x1-x0,h:y1-y0};
+}
+const scale=()=>Math.min(cv.clientWidth/ext.w,(cv.clientHeight-56)/ext.h)*.96*view.k;
+const screen=(x,y)=>[cv.clientWidth/2+view.x+(x-ext.x)*scale(),(cv.clientHeight-56)/2+view.y+(y-ext.y)*scale()];
+function matches(p){
+  if(filter){const{type,value}=filter;return type==="author"?p.keys.includes(value):type==="dataset"?p.datasets.includes(value):p[type]===value}
+  const q=$("q").value.trim().toLowerCase();
+  return !q||[p.name,p.title,p.domain,p.team||"",p.authors.join(" "),p.datasets.join(" ")].join(" ").toLowerCase().includes(q);
+}
+function shade(p){
+  const t=maxY>minY?(p.year-minY)/(maxY-minY):1, rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+  const a=rgb(css("--lo")),b=rgb(css("--hi"));
+  return `rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`;
+}
+function draw(){
+  bounds();
+  const dpr=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr)||cv.height!==Math.round(h*dpr)){cv.width=w*dpr;cv.height=h*dpr}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+  const font=css("--font-sans"),focus=sel||hover,hood=focus&&new Set([focus.id,...near.get(focus.id),...focus.similar]);
+  const lit=p=>matches(p)&&(!hood||filter||hood.has(p.id));
+  for(const b of D.blobs[mode()]){
+    const[x,y]=screen(b.x,b.y),r=b.r*scale();
+    ctx.globalAlpha=.55;ctx.fillStyle=css("--sf-2");ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+    ctx.globalAlpha=1;ctx.strokeStyle=css("--ln");ctx.lineWidth=1;ctx.stroke();
+  }
+  for(const[a,b,s]of D.links){
+    const A=P.get(a),B=P.get(b),hot=focus&&(a===focus.id||b===focus.id);
+    ctx.globalAlpha=hot?.85:(lit(A)&&lit(B)&&!hood?Math.min(.35,.05+s*.5):.04);
+    ctx.strokeStyle=hot?css("--ink"):css("--mu");ctx.lineWidth=hot?1.4:1;
+    ctx.beginPath();ctx.moveTo(...screen(...at(A)));ctx.lineTo(...screen(...at(B)));ctx.stroke();
+  }
+  const labels=[];
+  for(const p of D.papers){
+    const[x,y]=screen(...at(p)),r=Math.max(3,rad(p)*scale());
+    ctx.globalAlpha=lit(p)?1:.22;ctx.fillStyle=shade(p);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+    ctx.lineWidth=p===sel?4:1.2;ctx.strokeStyle=p===sel?css("--warn"):css("--sf");ctx.stroke();
+    if(lit(p))labels.push([p,x,y-r-7,r]);
+  }
+  ctx.globalAlpha=1;ctx.textAlign="center";ctx.textBaseline="middle";
+  const taken=[];
+  const put=(t,x,y,f,color,force)=>{
+    ctx.font=f;const m=ctx.measureText(t).width/2+2;
+    if(x>0&&x<w)x=Math.min(w-m,Math.max(m,x));
+    const box=[x-m,y-7,x+m,y+7];
+    if(!force&&taken.some(o=>box[0]<o[2]&&box[2]>o[0]&&box[1]<o[3]&&box[3]>o[1]))return;
+    taken.push(box);ctx.lineWidth=3;ctx.strokeStyle=css("--sf");ctx.strokeText(t,x,y);ctx.fillStyle=color;ctx.fillText(t,x,y);
+  };
+  for(const b of D.blobs[mode()]){
+    const[x,y]=screen(b.x,b.y);
+    if(b.r*scale()>34)put(`${b.name} (${b.n})`,x,y+b.r*scale()-9,"600 12px "+font,css("--ink"),false);
+  }
+  labels.sort((a,b)=>(b[0]===focus)-(a[0]===focus)||(b[0].cites||0)-(a[0].cites||0));
+  for(const[p,x,y,r]of labels)
+    if(p===focus||hood||filter||r*view.k>8)put(view.k>2.2||p===focus?`${p.name} · ${short(p)}`:short(p),x,y,"11px "+font,css("--ink"),p===focus);
+}
+const rowBtn=p=>`<button class="row" data-go="${p.id}">${esc(p.name)}<br><span class="sub">${esc(short(p))} · ${esc(p.domain)}</span></button>`;
+function list(){
+  const items=D.papers.filter(matches).sort((a,b)=>(b.cites||0)-(a.cites||0));
+  $("list").innerHTML=items.map(p=>`<button data-go="${p.id}" aria-current="${p===sel}"><b>${esc(p.name)}</b><span class="sub">${esc(p.authors.slice(0,3).join(", ")||"authors not collected")}${p.authors.length>3?" …":""}<br>${p.year} · ${p.cites??"—"} citations</span></button>`).join("")||`<p class="sub" style="padding:12px">No paper matches.</p>`;
+}
+const tag=(type,value,label)=>`<button class="tag" data-type="${type}" data-value="${esc(value)}" data-label="${esc(label)}">${esc(label)}</button>`;
+const tags=list=>`<div class="tags">${list.join("")}</div>`;
+const back=`<button class="back" data-back>← All papers</button>`;
+function panel(){
+  const p=sel||hover;
+  if(!p&&filter){const hits=D.papers.filter(matches).sort((a,b)=>(b.cites||0)-(a.cites||0));
+    $("side").innerHTML=back+`<h2>${esc(filter.label)}</h2><p class="sub">${hits.length} papers${filter.type==="author"?", matched by name":filter.type==="dataset"?" name it in their text":""}</p>`+hits.map(rowBtn).join("");return}
+  if(!p){const type=mode()==="domain"?"domain":"team";
+    $("side").innerHTML=`<h2>${D.papers.length} papers</h2><p>Click a bubble or a list entry to see its abstract, authors, datasets and similar papers.</p><h4>${type==="domain"?"Domains":"Author teams"}</h4>`
+    +D.blobs[mode()].map(b=>`<button class="row" data-type="${type}" data-value="${esc(b.name)}" data-label="${esc(b.name)}">${esc(b.name)} <span class="sub">${b.n} papers</span></button>`).join("")
+    +`<h4>Most-named datasets and benchmarks</h4>${tags(topNamed().map(([d,n])=>`<button class="tag" data-type="dataset" data-value="${esc(d)}" data-label="${esc(d)}">${esc(d)} · ${n}</button>`))}<p class="sub">A paper “names” a dataset when its text mentions it at least twice. That does not show it trained or tested on it.</p><p class="sub">Similarity mixes shared references (Semantic Scholar), abstract wording and shared authors. Citation counts are from Semantic Scholar and are missing or zero for very new papers.</p>`;return}
+  const people=p.authors.map((a,i)=>tag("author",p.keys[i],a));
+  $("side").innerHTML=`${sel?back:""}<h2>${esc(p.title)}</h2>
+    <p class="sub">${esc(p.date)} · ${p.cites??"—"} citations · <a href="${esc(p.link)}" target="_blank" rel="noopener">Open paper ↗</a></p>
+    ${people.length?tags(people.slice(0,8))+(people.length>8?`<details id="more"><summary>${people.length-8} more authors</summary>${tags(people.slice(8))}</details>`:""):'<p class="sub">authors not collected</p>'}
+    ${tags([tag("domain",p.domain,p.domain),p.team?tag("team",p.team,p.team):""])}
+    ${p.datasets.length?`<h4>Datasets and benchmarks named</h4>${tags(p.datasets.map(d=>tag("dataset",d,d)))}`:""}
+    ${p.abstract?`<h4>Abstract</h4><p>${esc(p.abstract)}</p>`:""}
+    <h4>Similar papers</h4>${p.similar.map(i=>rowBtn(P.get(i))).join("")||'<p class="sub">None close enough.</p>'}`;
+  $("side").scrollTop=0;
+}
+function topNamed(){const c={};for(const p of D.papers)for(const d of p.datasets)c[d]=(c[d]||0)+1;return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,14)}
+function refresh(){list();panel();draw()}
+function select(p){sel=p;refresh();const row=p&&$("list").querySelector("[aria-current=true]");if(row){const l=$("list").getBoundingClientRect(),r=row.getBoundingClientRect();$("list").scrollTop+=r.top-l.top-(l.height-r.height)/2}}
+function pick(e){
+  const b=cv.getBoundingClientRect(),mx=e.clientX-b.left,my=e.clientY-b.top;
+  return D.papers.find(p=>{const[x,y]=screen(...at(p));return Math.hypot(x-mx,y-my)<=Math.max(6,rad(p)*scale())})||null;
+}
+cv.onpointerdown=e=>{drag={x:e.clientX,y:e.clientY,moved:false};cv.setPointerCapture(e.pointerId)};
+cv.onpointermove=e=>{
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2){drag.moved=true;view.x+=dx;view.y+=dy;drag.x=e.clientX;drag.y=e.clientY;draw()}return}
+  const p=pick(e);if(p!==hover){hover=p;cv.style.cursor=p?"pointer":"grab";if(!sel)panel();draw()}
+};
+cv.onpointerup=e=>{if(drag&&!drag.moved)select(pick(e));drag=null};
+cv.onwheel=e=>{
+  e.preventDefault();const b=cv.getBoundingClientRect();
+  zoom(Math.exp(-e.deltaY*.0015),e.clientX-b.left-cv.clientWidth/2,e.clientY-b.top-(cv.clientHeight-56)/2);
+};
+cv.onpointerleave=()=>{if(hover){hover=null;if(!sel)panel();draw()}};
+function zoom(f,mx=0,my=0){
+  const k=Math.min(12,Math.max(.6,view.k*f)),g=k/view.k;
+  view={k,x:mx-(mx-view.x)*g,y:my-(my-view.y)*g};draw();
+}
+$("zin").onclick=()=>zoom(1.4);$("zout").onclick=()=>zoom(1/1.4);
+const clear=()=>{sel=hover=filter=null;$("q").value="";refresh()};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-go],[data-type],[data-back]");if(!b)return;
+  if(b.dataset.go)select(P.get(b.dataset.go));
+  else if(b.dataset.type){filter={type:b.dataset.type,value:b.dataset.value,label:b.dataset.label};sel=hover=null;$("q").value="";refresh();$("side").scrollTop=0}
+  else clear();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&D)clear()});
+$("q").oninput=()=>{filter=null;sel=null;refresh()};
+$("group").onchange=()=>{view={k:1,x:0,y:0};refresh()};
+$("reset").onclick=()=>{view={k:1,x:0,y:0};clear()};
+fetch("03-registry/network.json").then(r=>r.json()).then(j=>{
+  D=j;P=new Map(D.papers.map(p=>[p.id,p]));near=new Map(D.papers.map(p=>[p.id,new Set()]));
+  for(const[a,b]of D.links){near.get(a).add(b);near.get(b).add(a)}
+  minY=Math.min(...D.papers.map(p=>p.year));maxY=Math.max(...D.papers.map(p=>p.year));
+  $("years").textContent=`Colour: ${minY} (left) → ${maxY} (right)`;
+  new ResizeObserver(draw).observe($("stage"));refresh();
+}).catch(e=>{$("side").textContent="Could not load the graph data ("+e.message+"). Serve the folder over HTTP rather than opening the file."});
+new MutationObserver(()=>D&&draw()).observe(document.documentElement,{attributes:true,attributeFilter:["class"]});
+</script>
+<script src="theme.js" defer></script>
+</body>
+</html>

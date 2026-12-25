@@ -8,7 +8,7 @@
 
 A curated, opinionated map of geospatial foundation models — both **pure-vision GeoFMs** and **vision-language models (RS-VLMs)** — plus a learning roadmap, open-problem gap map, and benchmark tracker.
 
-**Live site:** [Dashboard](https://geofm.rupeshmediboyina.dev/) · [RS-VLM Anatomy explainer](https://geofm.rupeshmediboyina.dev/anatomy.html) · [Comparison Matrix](https://geofm.rupeshmediboyina.dev/matrix.html)
+**Live site:** [Dashboard](https://geofm.rupeshmediboyina.dev/) · [RS-VLM Anatomy explainer](https://geofm.rupeshmediboyina.dev/anatomy.html) · [Comparison Matrix](https://geofm.rupeshmediboyina.dev/matrix.html) · [Paper network](https://geofm.rupeshmediboyina.dev/network.html)
 
 ## Contents
 
@@ -313,6 +313,7 @@ Interactive walkthrough: **[Anatomy of an RS-VLM](https://geofm.rupeshmediboyina
 ├── index.html            # Dashboard (landscape · roadmap · gaps · benchmarks)
 ├── anatomy.html          # Interactive RS-VLM pipeline explainer
 ├── matrix.html           # RS-VLM comparison matrix (three-slot breakdown)
+├── network.html          # Paper network (similar papers, domains, author teams)
 ├── _config.yml           # Publishes only the site pages
 ├── 01-roadmap/           # Learning roadmap
 ├── 03-registry/          # models.json + leaderboard.json (single source of truth)

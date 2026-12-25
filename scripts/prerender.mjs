@@ -44,8 +44,11 @@ function renderStats() {
    <div class="stat"><div class="n">${BENCH.length}</div><div class="l">benchmarks tracked</div></div>`;
 }
 
+// Newest first: by year, then by arXiv number (yymm.nnnnn = submission order); non-arXiv papers close their year.
+const arxivNo = (m) => +((/(?:arxiv\.org\/abs|hf\.co\/papers)\/(\d{4}\.\d{4,5})/.exec(m.link || "") || [])[1] || 0);
+const latestFirst = (a, b) => b.year - a.year || arxivNo(b) - arxivNo(a);
 function renderCards() {
-  const list = MODELS.slice().sort((a, b) => b.year - a.year);
+  const list = MODELS.slice().sort(latestFirst);
   return list.map((m) => `
    <div class="card">
     <div class="top"><h3><a href="${esc(m.link)}" target="_blank">${esc(m.name)}</a></h3><span class="yr">${esc(m.year)} · ${esc(m.org)}</span></div>
@@ -64,7 +67,7 @@ function renderCards() {
 
 function renderTimeline() {
   const byYear = {};
-  MODELS.forEach((m) => { (byYear[m.year] = byYear[m.year] || []).push(m.name); });
+  MODELS.slice().sort(latestFirst).forEach((m) => { (byYear[m.year] = byYear[m.year] || []).push(m.name); });
   return "<h2 class='display'>Evolution timeline</h2>" +
     Object.keys(byYear).sort((a, b) => b - a).map((y) => `
     <div class="tl-row"><div class="tl-year">${esc(y)}</div>

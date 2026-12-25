@@ -220,10 +220,16 @@ input[type=search] { height: 38px; font-size: 14px !important; border-radius: 99
 @media (max-width: 700px) {
   .site-header .sh-in { padding: 0 16px; gap: 12px; height: 56px; }
   .site-links a { padding: 8px 8px; font-size: 13.5px; }
-  .site-links a.gh, .site-links a[href="index.html"] { display: none; }
+  .site-links a.gh, .site-links a[href="index.html"], .site-links a[href="./"] { display: none; }
   .page-head { padding: 28px 16px 4px; }
   .theme-toggle { padding: 0 10px; }
   .theme-toggle .lbl { display: none; }
+}
+
+@media (max-width: 420px) {
+  .site-header .sh-in { padding: 0 12px; gap: 8px; }
+  .brand, html.dark .brand { font-size: 18px; }
+  .site-links a { padding: 8px 6px; font-size: 13px; }
 }
 
 /* ───────── Theme toggle ───────── */
