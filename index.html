@@ -185,7 +185,7 @@
 <div class="page-head">
   <div class="eyebrow">Geospatial vision + vision-language foundation models</div>
   <h1>The GeoFM landscape, <em>mapped</em>.</h1>
-  <div class="sub">Models, a learning roadmap, open problems and benchmarks for Earth-observation foundation models and RS-VLMs. <span class="upd" id="upd"><!--pre:upd-->Registry updated 2026-11-16 · 96 models<!--/pre:upd--></span></div>
+  <div class="sub">Models, a learning roadmap, open problems and benchmarks for Earth-observation foundation models and RS-VLMs. <span class="upd" id="upd"><!--pre:upd-->Registry updated 2026-12-25 · 120 models<!--/pre:upd--></span></div>
 </div>
 <nav class="tabs" aria-label="Dashboard sections"><div class="in" role="tablist">
   <a href="#landscape" role="tab" data-tab="landscape" aria-selected="true">Landscape</a>
@@ -197,12 +197,12 @@
 
 <section id="landscape" class="tab active">
   <div class="stats" id="stats"><!--pre:stats-->
-   <div class="stat"><div class="n">96</div><div class="l">models tracked</div></div>
-   <div class="stat"><div class="n">66</div><div class="l">frontier (2025–26)</div></div>
+   <div class="stat"><div class="n">120</div><div class="l">models tracked</div></div>
+   <div class="stat"><div class="n">90</div><div class="l">frontier (2025–26)</div></div>
    <div class="stat"><div class="n">11</div><div class="l">production-ready</div></div>
-   <div class="stat"><div class="n">63</div><div class="l">vision-language models</div></div>
+   <div class="stat"><div class="n">76</div><div class="l">vision-language models</div></div>
    <div class="stat"><div class="n">14</div><div class="l">open gaps mapped</div></div>
-   <div class="stat"><div class="n">16</div><div class="l">benchmarks tracked</div></div><!--/pre:stats--></div>
+   <div class="stat"><div class="n">27</div><div class="l">benchmarks tracked</div></div><!--/pre:stats--></div>
   <div class="filters">
     <input type="search" id="q" placeholder="Search models…">
     <span class="chip on" data-f="all">All</span>
@@ -530,6 +530,318 @@
       <span class="badge vlmb">VLM</span>
       <span class="tag par">VLM agentic (domain)</span>
       <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.14124" target="_blank">CroCoMAE</a></h3><span class="yr">2026 · Bari/INRIA/INRAE</span></div>
+    <div class="meta">Contrastive + MIM</div>
+    <div class="idea">SAR–optical pretraining that aligns a shared patch-token subspace while keeping modality-specific information</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Contrastive + MIM</span>
+      <span class="tag mod">SAR</span><span class="tag mod">MSI</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.14496" target="_blank">RS-JEPA</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">3.9M params · JEPA</div>
+    <div class="idea">Two patch scan orders act as two views for cross-sensor retrieval with a very small encoder</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">JEPA</span>
+      <span class="tag mod">SAR</span><span class="tag mod">MSI</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.35769" target="_blank">GeomSat</a></h3><span class="yr">2026 · AMIAD/Paris-Saclay</span></div>
+    <div class="meta">Cross-view completion (geometry)</div>
+    <div class="idea">Geometry-aware pretraining on 1.8M multi-view VHR observations for height and correspondence</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Cross-view completion (geometry)</span>
+      <span class="tag mod">RGB</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.41220" target="_blank">EO-JEPA</a></h3><span class="yr">2026 · MBZUAI+</span></div>
+    <div class="meta">Latent world model</div>
+    <div class="idea">Forecasts land-surface response to weather by rolling out in latent space</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Latent world model</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Temporal</span><span class="tag mod">Weather</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.22273" target="_blank">SARVIA</a></h3><span class="yr">2026 · Singapore Management Univ</span></div>
+    <div class="meta">MLLM-encoder adaptation</div>
+    <div class="idea">Adapts general MLLM vision encoders to SAR with brief self-supervised visual QA, no large SAR pretraining</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">MLLM-encoder adaptation</span>
+      <span class="tag mod">SAR</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.03257" target="_blank">HeteroMix</a></h3><span class="yr">2026 · East China Normal Univ</span></div>
+    <div class="meta">385M params · MoE masked reconstruction</div>
+    <div class="idea">Sensor metadata drives tokenization and expert routing; pretrained on HeteroST-100M</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">MoE masked reconstruction</span>
+      <span class="tag mod">MSI</span><span class="tag mod">SAR</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.18500" target="_blank">EO-DINO</a></h3><span class="yr">2026 · Esri R&amp;D</span></div>
+    <div class="meta">317M params · Self-distillation</div>
+    <div class="idea">DINO-style pretraining across unpaired RGB, multispectral and SAR inputs</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Self-distillation</span>
+      <span class="tag mod">RGB</span><span class="tag mod">MSI</span><span class="tag mod">SAR</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.20098" target="_blank">RingMo-World</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">JEPA + generative world model</div>
+    <div class="idea">World model covering perception, understanding, prediction and generation; 8.8M-frame corpus</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">JEPA + generative world model</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.20684" target="_blank">TerraWorld</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">Conditional generative</div>
+    <div class="idea">Generates target observations across time, resolution and sensor from reference imagery</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Conditional generative</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">NIR</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.25836" target="_blank">RingMo-Embedding</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">Temporal embedding learning</div>
+    <div class="idea">Splits history into static, trend, periodic and fast states for geospatial embeddings</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Temporal embedding learning</span>
+      <span class="tag mod">MSI</span><span class="tag mod">Temporal</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.28858" target="_blank">AOM</a></h3><span class="yr">2026 · Southeast Univ/Grenoble</span></div>
+    <div class="meta">Masked reconstruction + cross-scale alignment</div>
+    <div class="idea">One optical backbone for arbitrary band subsets and resolutions (IEEE TIP)</div>
+    
+    
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      
+      <span class="tag par">Masked reconstruction + cross-scale alignment</span>
+      <span class="tag mod">RGB</span><span class="tag mod">MSI</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.40970" target="_blank">LEO</a></h3><span class="yr">2026 · Univ Ljubljana</span></div>
+    <div class="meta">VLM contrastive</div>
+    <div class="idea">Multispectral backbone aligned to DINOv3 so the frozen dino.txt text encoder can read it</div>
+    <div class="meta" style="margin-top:2px">📚 MS image-caption pairs + land-cover maps</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">zero-shot-cls</span><span class="tag task">open-vocab-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM contrastive</span>
+      <span class="tag mod">MSI</span><span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.03848" target="_blank">LOSCAR</a></h3><span class="yr">2026 · IGN/Univ Gustave Eiffel</span></div>
+    <div class="meta">VLM grounded</div>
+    <div class="idea">One VLM for open-vocabulary change masks and change descriptions</div>
+    <div class="meta" style="margin-top:2px">📚 multi-dataset change detection/captioning</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">change-detection</span><span class="tag task">change-desc</span><span class="tag task">ref-seg</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.40521" target="_blank">HyperGPT</a></h3><span class="yr">2026 · Wuhan Univ</span></div>
+    <div class="meta">2B / 4B params · VLM instruct (hyperspectral)</div>
+    <div class="idea">Treats spectral bands as video frames with wavelength-aware positional encoding</div>
+    <div class="meta" style="margin-top:2px">📚 HyperInstruct (100,918 QA)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span><span class="tag task">change-detection</span><span class="tag task">spectral-unmixing</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM instruct (hyperspectral)</span>
+      <span class="tag mod">HSI</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.11050" target="_blank">Ground3</a></h3><span class="yr">2026 · Academic</span></div>
+    <div class="meta">0.85B params · VLM grounded</div>
+    <div class="idea">Grounded detection from visual or text references across optical and SAR (AAAI 2027)</div>
+    <div class="meta" style="margin-top:2px">📚 Ground3-160K</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">grounding-HBB</span><span class="tag task">detection</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM grounded</span>
+      <span class="tag mod">RGB</span><span class="tag mod">SAR</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.20380" target="_blank">GeoBanana</a></h3><span class="yr">2026 · Peking Univ</span></div>
+    <div class="meta">Unified generative</div>
+    <div class="idea">One text-and-image generator for masks, depth and localization, with RL on semantic maps</div>
+    <div class="meta" style="margin-top:2px">📚 GeoBanana Corpus (195,968 requests)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">ref-seg</span><span class="tag task">detection</span><span class="tag task">generation</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">Unified generative</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.13625" target="_blank">FOVIS</a></h3><span class="yr">2026 · CUFE/Tsinghua/PKU+</span></div>
+    <div class="meta">8B params · VLM efficient UHR</div>
+    <div class="idea">Foveated attention that computes mainly on task-relevant token chunks</div>
+    <div class="meta" style="margin-top:2px">📚 HighRS-VQA + SuperRS-VQA</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM efficient UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.16608" target="_blank">GeoFocus</a></h3><span class="yr">2026 · UTokyo/RIKEN</span></div>
+    <div class="meta">8B params · VLM efficient UHR</div>
+    <div class="idea">Warps the UHR image to give more tokens to where the model already attends</div>
+    <div class="meta" style="margin-top:2px">📚 — (training-free)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM efficient UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.36278" target="_blank">FocusEarth</a></h3><span class="yr">2026 · Yunnan Normal Univ+</span></div>
+    <div class="meta">8B params · VLM efficient UHR</div>
+    <div class="idea">Training-free region scoring plus feature retention under a token budget</div>
+    <div class="meta" style="margin-top:2px">📚 — (training-free)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM efficient UHR</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.38041" target="_blank">LongEarth-Seek</a></h3><span class="yr">2026 · Wuhan Univ+</span></div>
+    <div class="meta">9B params · VLM agentic</div>
+    <div class="idea">Agent that picks dates and regions to inspect in long image time series</div>
+    <div class="meta" style="margin-top:2px">📚 8,245 process-annotated questions</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">temporal-QA</span><span class="tag task">agentic-zoom</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">VLM agentic</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Temporal</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.15481" target="_blank">SkillEarth</a></h3><span class="yr">2026 · Tsinghua AIR/Dalian UT</span></div>
+    <div class="meta">Agentic</div>
+    <div class="idea">Extracts reusable tool-use skill files from demonstrations, with no parameter updates</div>
+    <div class="meta" style="margin-top:2px">📚 OpenEarth-Bench, Earth-Bench (eval)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">agentic-zoom</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">Agentic</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.27110" target="_blank">RemoteEvolver</a></h3><span class="yr">2026 · Southeast/Hohai/HKUST-GZ</span></div>
+    <div class="meta">Agentic</div>
+    <div class="idea">Agent harness that acquires missing tools and distills skills while the base model stays frozen</div>
+    <div class="meta" style="margin-top:2px">📚 Earth-Bench, OpenEarthAgent-Bench (eval)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">agentic-zoom</span><span class="tag task">VQA</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">Agentic</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.19155" target="_blank">DIRA</a></h3><span class="yr">2026 · Microsoft AI for Good</span></div>
+    <div class="meta">Agentic</div>
+    <div class="idea">Parallel VLM agents annotate imagery and train a mapping model in an active-learning loop</div>
+    <div class="meta" style="margin-top:2px">📚 — (no reference labels)</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">agentic-zoom</span><span class="tag task">detection</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">Agentic</span>
+      <span class="tag mod">RGB</span><span class="tag mod">MSI</span><span class="tag mod">Text</span>
+    </div>
+   </div>
+   <div class="card">
+    <div class="top"><h3><a href="https://arxiv.org/abs/2612.39907" target="_blank">GeoTENET</a></h3><span class="yr">2026 · MBZUAI/Linköping+</span></div>
+    <div class="meta">27B params · Agentic</div>
+    <div class="idea">Plan, execute and review roles that separate workflow errors from tool-call errors</div>
+    <div class="meta" style="margin-top:2px">📚 14,538 OpenEarthAgent-derived pairs</div>
+    <div class="tags" style="margin-top:2px"><span class="tag task">agentic-zoom</span><span class="tag task">VQA</span><span class="tag task">reasoning-CoT</span></div>
+    <div class="tags">
+      <span class="badge frontier">frontier</span>
+      <span class="badge vlmb">VLM</span>
+      <span class="tag par">Agentic</span>
+      <span class="tag mod">RGB</span><span class="tag mod">Text</span>
     </div>
    </div>
    <div class="card">
@@ -1053,8 +1365,8 @@
     </div>
    </div>
    <div class="card">
-    <div class="top"><h3><a href="https://clay-foundation.github.io/model/" target="_blank">Clay v1.5</a></h3><span class="yr">2024 · Clay Foundation</span></div>
-    <div class="meta">200M params · MAE</div>
+    <div class="top"><h3><a href="https://arxiv.org/abs/2611.35966" target="_blank">Clay v1.5</a></h3><span class="yr">2024 · Clay Foundation</span></div>
+    <div class="meta">311M params · MAE</div>
     <div class="idea">Open, sensor-metadata-conditioned embeddings across many sensors</div>
     
     
@@ -1470,7 +1782,7 @@
    </div><!--/pre:cards--></div>
   <div class="timeline" id="timeline"><!--pre:timeline--><h2 class='display'>Evolution timeline</h2>
     <div class="tl-row"><div class="tl-year">2026</div>
-    <div class="tl-items"><span class="tl-item">TerraFlow</span><span class="tl-item">GeoSANE</span><span class="tl-item">GeoMeld-FM</span><span class="tl-item">FLORO</span><span class="tl-item">EarthVL</span><span class="tl-item">GeoReason</span><span class="tl-item">GeoEyes</span><span class="tl-item">RemoteShield</span><span class="tl-item">MaRS</span><span class="tl-item">AlignJEPA</span><span class="tl-item">HyperSAM</span><span class="tl-item">T-JEPA</span><span class="tl-item">UniFlow-RS</span><span class="tl-item">GeoSolver</span><span class="tl-item">TerraScope</span><span class="tl-item">MLRS (More with Less)</span><span class="tl-item">RS-HyRe-R1</span><span class="tl-item">GeoReason-Seg</span><span class="tl-item">FaithRS</span><span class="tl-item">ReDiS</span><span class="tl-item">FloodVLM-Pix</span><span class="tl-item">TerraAgent</span><span class="tl-item">GeoScope</span><span class="tl-item">DisasterAgent</span></div></div>
+    <div class="tl-items"><span class="tl-item">TerraFlow</span><span class="tl-item">GeoSANE</span><span class="tl-item">GeoMeld-FM</span><span class="tl-item">FLORO</span><span class="tl-item">EarthVL</span><span class="tl-item">GeoReason</span><span class="tl-item">GeoEyes</span><span class="tl-item">RemoteShield</span><span class="tl-item">MaRS</span><span class="tl-item">AlignJEPA</span><span class="tl-item">HyperSAM</span><span class="tl-item">T-JEPA</span><span class="tl-item">UniFlow-RS</span><span class="tl-item">GeoSolver</span><span class="tl-item">TerraScope</span><span class="tl-item">MLRS (More with Less)</span><span class="tl-item">RS-HyRe-R1</span><span class="tl-item">GeoReason-Seg</span><span class="tl-item">FaithRS</span><span class="tl-item">ReDiS</span><span class="tl-item">FloodVLM-Pix</span><span class="tl-item">TerraAgent</span><span class="tl-item">GeoScope</span><span class="tl-item">DisasterAgent</span><span class="tl-item">CroCoMAE</span><span class="tl-item">RS-JEPA</span><span class="tl-item">GeomSat</span><span class="tl-item">EO-JEPA</span><span class="tl-item">SARVIA</span><span class="tl-item">HeteroMix</span><span class="tl-item">EO-DINO</span><span class="tl-item">RingMo-World</span><span class="tl-item">TerraWorld</span><span class="tl-item">RingMo-Embedding</span><span class="tl-item">AOM</span><span class="tl-item">LEO</span><span class="tl-item">LOSCAR</span><span class="tl-item">HyperGPT</span><span class="tl-item">Ground3</span><span class="tl-item">GeoBanana</span><span class="tl-item">FOVIS</span><span class="tl-item">GeoFocus</span><span class="tl-item">FocusEarth</span><span class="tl-item">LongEarth-Seek</span><span class="tl-item">SkillEarth</span><span class="tl-item">RemoteEvolver</span><span class="tl-item">DIRA</span><span class="tl-item">GeoTENET</span></div></div>
     <div class="tl-row"><div class="tl-year">2025</div>
     <div class="tl-items"><span class="tl-item">Copernicus-FM</span><span class="tl-item">TerraMind</span><span class="tl-item">Galileo</span><span class="tl-item">AlphaEarth Foundations</span><span class="tl-item">OlmoEarth</span><span class="tl-item">GeoPix</span><span class="tl-item">GeoPixel</span><span class="tl-item">Falcon (RS)</span><span class="tl-item">DOFA-CLIP</span><span class="tl-item">EagleVision</span><span class="tl-item">OmniGeo</span><span class="tl-item">SegEarth-R1</span><span class="tl-item">EarthGPT-X</span><span class="tl-item">TinyRS-R1</span><span class="tl-item">GeoLLaVA-8K</span><span class="tl-item">EarthMind</span><span class="tl-item">RemoteReasoner</span><span class="tl-item">GeoVLM-R1</span><span class="tl-item">RSThinker</span><span class="tl-item">ZoomEarth</span><span class="tl-item">GeoZero</span><span class="tl-item">GeoViS</span><span class="tl-item">SkyMoE</span><span class="tl-item">SegEarth-R2</span><span class="tl-item">FlexiMo</span><span class="tl-item">AgriFM</span><span class="tl-item">SkySense V2</span><span class="tl-item">MAPEX</span><span class="tl-item">RemoteSAM</span><span class="tl-item">GeoLink</span><span class="tl-item">RAMEN</span><span class="tl-item">Geo-R1</span><span class="tl-item">Few-shot RLVR (satellite)</span><span class="tl-item">ViLaCD-R1</span><span class="tl-item">Earth-Agent</span><span class="tl-item">ZoomSearch</span><span class="tl-item">DescribeEarth</span><span class="tl-item">LRS-VQA token pruning</span><span class="tl-item">FUSE-RSVLM (MF-RSVLM)</span></div></div>
     <div class="tl-row"><div class="tl-year">2024</div>
@@ -1504,7 +1816,7 @@
      <div class="bh"><h3><a href="https://hf.co/papers/2511.15658" target="_blank">GEO-Bench-2</a><span class="yr">2025</span></h3>
      <span class="badge production">Vision track</span></div>
      <div class="measures">Classification, segmentation, regression, detection, instance seg — grouped into capability groups with a standardized adaptation protocol</div>
-     <div class="lead">Top (official leaderboard, Nov 2025): <b class="">Clay-V1 ViT-B · ConvNeXt-XLarge (ImageNet) · DINOv3 ConvNeXt-L (web)</b></div>
+     <div class="lead">Top (official leaderboard, Core ranking with full fine-tuning, 25 Dec 2026): <b class="">MS-ConvNeXt-XL (Satlyst) · Clay-V1 ViT-B · ConvNeXt-XLarge (ImageNet)</b></div>
      <div class="find">No single GeoFM dominates across tasks; EO-pretrained models beat natural-image models on multispectral tasks, but DINOv3-class baselines stay competitive on RGB.</div>
      <div class="links"><a href="https://hf.co/papers/2511.15658" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/The-AI-Alliance/GEO-Bench-2" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard" target="_blank" rel="noopener">Leaderboard ↗</a><a href="https://research.taylorgeospatial.org/satml-leaderboard/#/leaderboard" target="_blank" rel="noopener">SatML leaderboard ↗</a></div>
    </article><article class="bench">
@@ -1612,6 +1924,83 @@
      
      <div class="find">Aggregate scores hide biome gaps. Prithvi-EO 2.0 gets 90.98% macro-F1 on m-EuroSAT but 83.72% mean worst-group.</div>
      <div class="links"><a href="https://arxiv.org/abs/2610.05790" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/aminurhossain/FairRSFM" target="_blank" rel="noopener">Code ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2611.33990" target="_blank">geo-eval-harness</a><span class="yr">2026</span></h3>
+     <span class="badge production">Vision track</span></div>
+     <div class="measures">Controlled comparison of 100 GeoFMs and general vision models on 6 classification and 14 segmentation datasets</div>
+     
+     <div class="find">General backbones are competitive on RGB; GeoFMs lead on multispectral. 95% confidence intervals of two top-ten classifiers overlap 73% of the time.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2611.33990" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/torchgeo/geo-eval-harness" target="_blank" rel="noopener">Code ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2612.40122" target="_blank">VegBench</a><span class="yr">2026</span></h3>
+     <span class="badge production">Vision track</span></div>
+     <div class="measures">Fine-grained vegetation classification from expert field surveys: 43,227 surveys, 359 California alliances (ICLR 2027)</div>
+     
+     <div class="find">GeoFMs capture broad ecological structure but fall short at fine-grained resolution.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2612.40122" target="_blank" rel="noopener">Paper ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2612.35743" target="_blank">ARVA</a><span class="yr">2026</span></h3>
+     <span class="badge production">Vision track</span></div>
+     <div class="measures">Geographic robustness of EO foundation models for agriculture under source-only, mixed and target-only labels</div>
+     
+     <div class="find">Target-region labels improve every setting; the usual ID–OOD gap only partly predicts the gain.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2612.35743" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/akshithio/arva" target="_blank" rel="noopener">Code ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2611.16413" target="_blank">RICapBench</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Instance localization and fine-grained captioning: 245,466 instance annotations, 498,005 spatial relation tuples</div>
+     
+     <div class="find">Tests grounding without target-specific text cues.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2611.16413" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/Xldln/RICapBench" target="_blank" rel="noopener">Code ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2612.03538" target="_blank">SciOVS</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Open-vocabulary segmentation for science: 6 domains, 24 datasets, 30 tasks, 7,072 queries</div>
+     
+     <div class="find">Across 30 models, zero-shot mIoU peaks at 33.97%.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2612.03538" target="_blank" rel="noopener">Paper ↗</a><a href="https://huggingface.co/datasets/zzaiyan/SciOVS-Bench" target="_blank" rel="noopener">Dataset ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2611.19364" target="_blank">XLSAR-Bench</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Large-scene SAR understanding by MLLMs: 405 images averaging 7153×7153 px, ten tasks</div>
+     
+     <div class="find">Extends ultra-high-resolution evaluation from optical to SAR.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2611.19364" target="_blank" rel="noopener">Paper ↗</a><a href="https://huggingface.co/datasets/Jiaqikiki/XLSAR" target="_blank" rel="noopener">Dataset ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2611.18880" target="_blank">RAVEN-Bench</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Paired EO–IR aerial video QA: 100 video pairs, 1,200 questions (NeurIPS 2026 D&amp;B)</div>
+     
+     <div class="find">Measures whether using both streams beats the stronger single modality.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2611.18880" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/yuhu990424/RAVEN-Bench" target="_blank" rel="noopener">Code ↗</a><a href="https://huggingface.co/datasets/TerraSenseAnalytics/RAVEN-Bench" target="_blank" rel="noopener">Dataset ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2611.14953" target="_blank">RSLiveBench-UAV</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Aerial spatial intelligence, refreshed with newly captured UAV imagery: 35,491 questions, 17 tasks</div>
+     
+     <div class="find">Images captured after each release and delayed answers limit contamination.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2611.14953" target="_blank" rel="noopener">Paper ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2612.24001" target="_blank">HelioBench</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Photovoltaic assessment on 6,374 Sentinel-2 images, 23 tasks (AAAI 2027)</div>
+     
+     <div class="find">Probes whether VLMs can use the extra multispectral bands.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2612.24001" target="_blank" rel="noopener">Paper ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2612.38404" target="_blank">UAV-MapVQA</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">Grounding UAV image instances to vector-map entities: 336K questions, 8 tasks (ICLR 2027)</div>
+     
+     <div class="find">Goes beyond class-level recognition to matching specific real-world entities.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2612.38404" target="_blank" rel="noopener">Paper ↗</a></div>
+   </article><article class="bench">
+     <div class="bh"><h3><a href="https://arxiv.org/abs/2612.11056" target="_blank">GloSAR-CDC</a><span class="yr">2026</span></h3>
+     <span class="badge vlmb">VLM track</span></div>
+     <div class="measures">SAR change detection and captioning: 10,898 Sentinel-1 pairs, 54,490 captions</div>
+     
+     <div class="find">Adds a SAR test to change captioning, which has mostly been optical.</div>
+     <div class="links"><a href="https://arxiv.org/abs/2612.11056" target="_blank" rel="noopener">Paper ↗</a><a href="https://github.com/hitjiao/GloSAR-CDC" target="_blank" rel="noopener">Code ↗</a></div>
    </article><!--/pre:bench--></div>
 </section>
 
@@ -1628,7 +2017,7 @@ const FALLBACK_MODELS=[
  {name:"SpectralGPT",year:2023,org:"CAS",params:"600M",paradigm:"Generative MAE",modalities:["MSI","HSI"],idea:"3D spatial-spectral token generation for spectral imagery.",status:"foundational",link:"https://arxiv.org/abs/2311.07113"},
  {name:"Presto",year:2023,org:"NASA Harvest",params:"0.4M",paradigm:"MAE (pixel-TS)",modalities:["MSI","SAR","Temporal"],idea:"Per-pixel timeseries FM; extreme efficiency for crop/land tasks.",status:"production",link:"https://arxiv.org/abs/2304.14065"},
  {name:"Prithvi-EO 2.0",year:2024,org:"NASA/IBM",params:"100–600M",paradigm:"MAE",modalities:["MSI","Temporal"],idea:"Global HLS temporal stacks + location embeddings; strong flood/burn/crop transfer; TerraTorch ecosystem.",status:"production",link:"https://arxiv.org/abs/2412.02732"},
- {name:"Clay v1.5",year:2024,org:"Clay Foundation",params:"200M",paradigm:"MAE",modalities:["MSI","SAR","RGB"],idea:"Open, sensor-metadata-conditioned embeddings across many sensors.",status:"production",link:"https://clay-foundation.github.io/model/"},
+ {name:"Clay v1.5",year:2024,org:"Clay Foundation",params:"311M",paradigm:"MAE",modalities:["MSI","SAR","RGB"],idea:"Open, sensor-metadata-conditioned embeddings across many sensors.",status:"production",link:"https://arxiv.org/abs/2611.35966"},
  {name:"DOFA",year:2024,org:"TUM",params:"300M",paradigm:"MAE + hypernet",modalities:["MSI","SAR","HSI","RGB"],idea:"Dynamic patch-embed weights generated from central wavelength → accepts any band combination.",status:"production",link:"https://arxiv.org/abs/2403.15356"},
  {name:"MTP",year:2024,org:"Wuhan Univ",params:"300M",paradigm:"Multi-task supervised",modalities:["RGB"],idea:"Multi-task pretraining (seg/det/cls) to close the pretrain–downstream gap.",status:"foundational",link:"https://arxiv.org/abs/2403.13430"},
  {name:"SoftCon",year:2024,org:"TUM",params:"86–300M",paradigm:"Soft contrastive",modalities:["MSI","SAR"],idea:"Multi-label-guided soft positives + cross-domain continual pretraining.",status:"foundational",link:"https://arxiv.org/abs/2405.20462"},
@@ -1746,8 +2135,8 @@ const GAPS=[
  {t:"G9 · Compute & data efficiency",d:"600M+ params standard while users fine-tune on <10k labels. GFM/GeoSANE show cheaper paths exist.",o:"Continual-pretraining recipes; distillation from GeoFM ensembles; weight generation."},
  {t:"G10 · VLM convergence & agents",d:"GeoChat/EarthGPT line and pure-vision GeoFMs remain separate; grounded geo-referenced reasoning is emerging (Earth AI). Agents now wrap GeoFM/EO tools (Earth-Agent: 104 MCP tools), and AlignJEPA gives frozen GeoFMs a cheap text alignment, but no end-to-end GeoFM-encoded VLM exists.",o:"GeoFM as vision encoder for an EO-native VLM with grounded outputs."},
  {t:"G11 · VLM — CLIP-blind vision encoding",d:"RSMMVP (2025): RS MLLMs inherit CLIP's blindness — poor spatial reasoning, counting, fine-grained grounding; vision encoder is the bottleneck, not the LLM.",o:"EO-native vision encoders (DOFA/Prithvi-class) inside VLMs; multi-encoder fusion."},
- {t:"G12 · VLM — RGB-only inputs",d:"Nearly all RS-VLMs consume RGB crops; SAR+optical+bi-temporal reasoning has arrived (TerraScope 2026, EarthMind), but multispectral bands still enter almost no VLM (EarthDial is the exception).",o:"Band-aware tokenization for LLM contexts; SAR+optical joint dialogue; time-series QA."},
- {t:"G13 · VLM — resolution vs context",d:"RS scenes are 10k×10k px; VLMs see ~1k. GeoPixel/GeoEyes/GeoViS, ZoomSearch, LRS-VQA pruning and GeoScope patch it with tiling, pruning, zoom search and program execution. XLRS-Bench measures it, and GeoScope finds a ~5-object 'counting horizon' per view. Still no native solution.",o:"Hierarchical/foveated visual tokenization; zoomable evidence-grounded reasoning."},
+ {t:"G12 · VLM — RGB-only inputs",d:"Nearly all RS-VLMs consume RGB crops; SAR+optical+bi-temporal reasoning has arrived (TerraScope 2026, EarthMind), but multispectral bands still enter few VLMs (EarthDial; LEO and HyperGPT, late 2026).",o:"Band-aware tokenization for LLM contexts; SAR+optical joint dialogue; time-series QA."},
+ {t:"G13 · VLM — resolution vs context",d:"RS scenes are 10k×10k px; VLMs see ~1k. GeoPixel/GeoEyes/GeoViS, ZoomSearch, LRS-VQA pruning and GeoScope patch it with tiling, pruning, zoom search and program execution. FOVIS, GeoFocus and FocusEarth (late 2026) reallocate the token budget. XLRS-Bench measures it, and GeoScope finds a ~5-object 'counting horizon' per view. Still no native solution.",o:"Hierarchical/foveated visual tokenization; zoomable evidence-grounded reasoning."},
  {t:"G14 · VLM — hallucination, robustness & eval",d:"RS MLLMs hallucinate objects and break under realistic perturbations (RemoteShield 2026). RL reasoners add a new failure: chains that don't match the pixels. GeoSolver (process rewards), FaithRS and the AESP answer-grounding benchmark (2026) target it. Benchmarks are young and saturating fast.",o:"Geo-grounded factuality checks (against OSM/GIS layers); robustness training; contamination-free evals."}
 ];
 

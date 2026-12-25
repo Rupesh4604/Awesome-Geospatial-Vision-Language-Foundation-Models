@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-16",
+  "updated": "2026-12-25",
   "note": "Links point to each benchmark's paper and the authors' official code, dataset and leaderboard. Leaders are listed only where a maintained leaderboard exists.",
   "benchmarks": [
     {
@@ -12,11 +12,11 @@
       "code": "https://github.com/The-AI-Alliance/GEO-Bench-2",
       "leaderboard": "https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard",
       "leaders": [
+        "MS-ConvNeXt-XL (Satlyst)",
         "Clay-V1 ViT-B",
-        "ConvNeXt-XLarge (ImageNet)",
-        "DINOv3 ConvNeXt-L (web)"
+        "ConvNeXt-XLarge (ImageNet)"
       ],
-      "leaders_note": "official leaderboard, Nov 2025",
+      "leaders_note": "official leaderboard, Core ranking with full fine-tuning, 25 Dec 2026",
       "community_leaderboard": "https://research.taylorgeospatial.org/satml-leaderboard/#/leaderboard"
     },
     {
@@ -161,6 +161,102 @@
       "finding": "Aggregate scores hide biome gaps. Prithvi-EO 2.0 gets 90.98% macro-F1 on m-EuroSAT but 83.72% mean worst-group.",
       "link": "https://arxiv.org/abs/2610.05790",
       "code": "https://github.com/aminurhossain/FairRSFM"
+    },
+    {
+      "name": "geo-eval-harness",
+      "year": 2026,
+      "track": "vision",
+      "measures": "Controlled comparison of 100 GeoFMs and general vision models on 6 classification and 14 segmentation datasets",
+      "finding": "General backbones are competitive on RGB; GeoFMs lead on multispectral. 95% confidence intervals of two top-ten classifiers overlap 73% of the time.",
+      "link": "https://arxiv.org/abs/2611.33990",
+      "code": "https://github.com/torchgeo/geo-eval-harness"
+    },
+    {
+      "name": "VegBench",
+      "year": 2026,
+      "track": "vision",
+      "measures": "Fine-grained vegetation classification from expert field surveys: 43,227 surveys, 359 California alliances (ICLR 2027)",
+      "finding": "GeoFMs capture broad ecological structure but fall short at fine-grained resolution.",
+      "link": "https://arxiv.org/abs/2612.40122"
+    },
+    {
+      "name": "ARVA",
+      "year": 2026,
+      "track": "vision",
+      "measures": "Geographic robustness of EO foundation models for agriculture under source-only, mixed and target-only labels",
+      "finding": "Target-region labels improve every setting; the usual ID–OOD gap only partly predicts the gain.",
+      "link": "https://arxiv.org/abs/2612.35743",
+      "code": "https://github.com/akshithio/arva"
+    },
+    {
+      "name": "RICapBench",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Instance localization and fine-grained captioning: 245,466 instance annotations, 498,005 spatial relation tuples",
+      "finding": "Tests grounding without target-specific text cues.",
+      "link": "https://arxiv.org/abs/2611.16413",
+      "code": "https://github.com/Xldln/RICapBench"
+    },
+    {
+      "name": "SciOVS",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Open-vocabulary segmentation for science: 6 domains, 24 datasets, 30 tasks, 7,072 queries",
+      "finding": "Across 30 models, zero-shot mIoU peaks at 33.97%.",
+      "link": "https://arxiv.org/abs/2612.03538",
+      "dataset": "https://huggingface.co/datasets/zzaiyan/SciOVS-Bench"
+    },
+    {
+      "name": "XLSAR-Bench",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Large-scene SAR understanding by MLLMs: 405 images averaging 7153×7153 px, ten tasks",
+      "finding": "Extends ultra-high-resolution evaluation from optical to SAR.",
+      "link": "https://arxiv.org/abs/2611.19364",
+      "dataset": "https://huggingface.co/datasets/Jiaqikiki/XLSAR"
+    },
+    {
+      "name": "RAVEN-Bench",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Paired EO–IR aerial video QA: 100 video pairs, 1,200 questions (NeurIPS 2026 D&B)",
+      "finding": "Measures whether using both streams beats the stronger single modality.",
+      "link": "https://arxiv.org/abs/2611.18880",
+      "code": "https://github.com/yuhu990424/RAVEN-Bench",
+      "dataset": "https://huggingface.co/datasets/TerraSenseAnalytics/RAVEN-Bench"
+    },
+    {
+      "name": "RSLiveBench-UAV",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Aerial spatial intelligence, refreshed with newly captured UAV imagery: 35,491 questions, 17 tasks",
+      "finding": "Images captured after each release and delayed answers limit contamination.",
+      "link": "https://arxiv.org/abs/2611.14953"
+    },
+    {
+      "name": "HelioBench",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Photovoltaic assessment on 6,374 Sentinel-2 images, 23 tasks (AAAI 2027)",
+      "finding": "Probes whether VLMs can use the extra multispectral bands.",
+      "link": "https://arxiv.org/abs/2612.24001"
+    },
+    {
+      "name": "UAV-MapVQA",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "Grounding UAV image instances to vector-map entities: 336K questions, 8 tasks (ICLR 2027)",
+      "finding": "Goes beyond class-level recognition to matching specific real-world entities.",
+      "link": "https://arxiv.org/abs/2612.38404"
+    },
+    {
+      "name": "GloSAR-CDC",
+      "year": 2026,
+      "track": "vlm",
+      "measures": "SAR change detection and captioning: 10,898 Sentinel-1 pairs, 54,490 captions",
+      "finding": "Adds a SAR test to change captioning, which has mostly been optical.",
+      "link": "https://arxiv.org/abs/2612.11056",
+      "code": "https://github.com/hitjiao/GloSAR-CDC"
     }
   ]
 }

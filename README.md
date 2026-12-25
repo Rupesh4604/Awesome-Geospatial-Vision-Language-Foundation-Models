@@ -4,7 +4,7 @@
 [![Site](https://img.shields.io/badge/Live-Dashboard-38bdf8)](https://geofm.rupeshmediboyina.dev/)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-34d399.svg)](#contributing)
 
-> **Nov 2026 update:** +12 vision GeoFMs (GeoLink, MaRS, FlexiMo, AgriFM, RAMEN, SkySense V2, T-JEPA…), +19 RS-VLMs (TerraScope, GeoSolver, MLRS, FaithRS, Earth-Agent…), +14 benchmarks and datasets, and a new section of surveys, companion collections and eval tooling.
+> **Dec 2026 update:** +11 vision GeoFMs (EO-DINO, HeteroMix, AOM, RingMo-World, TerraWorld…), +13 RS-VLMs and agents (LEO, HyperGPT, LOSCAR, Ground3, FOVIS, GeoTENET…), +11 benchmarks, and the current GEO-Bench-2 leaderboard.
 
 A curated, opinionated map of geospatial foundation models — both **pure-vision GeoFMs** and **vision-language models (RS-VLMs)** — plus a learning roadmap, open-problem gap map, and benchmark tracker.
 
@@ -34,7 +34,7 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | SpectralGPT | 2023 | CAS | 600M | Generative MAE | MSI/HSI | [arXiv](https://arxiv.org/abs/2311.07113) |
 | Presto | 2023 | NASA Harvest | 0.4M | Pixel-timeseries MAE | MSI, SAR, temporal | [arXiv](https://arxiv.org/abs/2304.14065) |
 | Prithvi-EO 2.0 | 2024 | NASA/IBM | 100–600M | MAE + temporal/location emb. | MSI, temporal | [arXiv](https://arxiv.org/abs/2412.02732) |
-| Clay v1.5 | 2024 | Clay Foundation | 200M | MAE, sensor-aware | MSI, SAR, RGB | [site](https://clay-foundation.github.io/model/) |
+| Clay v1.5 | 2024 | Clay Foundation | 311M | MAE, sensor-aware | MSI, SAR, RGB | [arXiv](https://arxiv.org/abs/2611.35966) · [code](https://github.com/Clay-foundation/clay-v1.5-paper) |
 | DOFA | 2024 | TUM | 300M | MAE + wavelength hypernet | any bands | [arXiv](https://arxiv.org/abs/2403.15356) |
 | MTP | 2024 | Wuhan | 300M | Multi-task supervised | RGB | [arXiv](https://arxiv.org/abs/2403.13430) |
 | SoftCon | 2024 | TUM | 86–300M | Soft contrastive | MSI, SAR | [arXiv](https://arxiv.org/abs/2405.20462) |
@@ -60,10 +60,21 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | HyperSAM | 2026 | — | — | Promptable SAM-initialized hyperspectral FM | HSI | [arXiv](https://arxiv.org/abs/2609.37340) |
 | T-JEPA | 2026 | — | — | Temporal JEPA, Δt-conditioned latent transitions | MSI, temporal | [arXiv](https://arxiv.org/abs/2610.05731) |
 | UniFlow-RS | 2026 | — | — | Shared latent flow-matching predictor across tasks | MSI, SAR, RGB | [arXiv](https://arxiv.org/abs/2611.14281) |
+| CroCoMAE | 2026 | Bari/INRIA/INRAE | — | Contrastive + MIM | SAR, MSI | [arXiv](https://arxiv.org/abs/2611.14124) |
+| RS-JEPA | 2026 | Academic | 3.9M | JEPA | SAR, MSI | [arXiv](https://arxiv.org/abs/2611.14496) · [code](https://github.com/Tanishq251/RSJEPA) |
+| GeomSat | 2026 | AMIAD/Paris-Saclay | — | Cross-view completion (geometry) | RGB | [arXiv](https://arxiv.org/abs/2611.35769) |
+| EO-JEPA | 2026 | MBZUAI+ | — | Latent world model | MSI, Temporal, Weather | [arXiv](https://arxiv.org/abs/2611.41220) |
+| SARVIA | 2026 | Singapore Management Univ | — | MLLM-encoder adaptation | SAR | [arXiv](https://arxiv.org/abs/2611.22273) · [code](https://github.com/zcablii/SARVIA) |
+| HeteroMix | 2026 | East China Normal Univ | 385M | MoE masked reconstruction | MSI, SAR, Temporal | [arXiv](https://arxiv.org/abs/2612.03257) |
+| EO-DINO | 2026 | Esri R&D | 317M | Self-distillation | RGB, MSI, SAR | [arXiv](https://arxiv.org/abs/2612.18500) |
+| RingMo-World | 2026 | Academic | — | JEPA + generative world model | RGB, Temporal, Text | [arXiv](https://arxiv.org/abs/2612.20098) · [code](https://github.com/AICyberTeam/RingMo-World) |
+| TerraWorld | 2026 | Academic | — | Conditional generative | RGB, SAR, NIR, Temporal, Text | [arXiv](https://arxiv.org/abs/2612.20684) · [code](https://github.com/lisheyu972/terraworld) |
+| RingMo-Embedding | 2026 | Academic | — | Temporal embedding learning | MSI, Temporal | [arXiv](https://arxiv.org/abs/2612.25836) |
+| AOM | 2026 | Southeast Univ/Grenoble | — | Masked reconstruction + cross-scale alignment | RGB, MSI | [arXiv](https://arxiv.org/abs/2612.28858) |
 
 ## Vision-Language Models (RS-VLMs)
 
-63 models tracked, grouped by capability generation. Full per-model breakdown (encoder × bridge × grounding × training data × tasks): **[Comparison Matrix](https://geofm.rupeshmediboyina.dev/matrix.html)**
+76 models tracked, grouped by capability generation. Full per-model breakdown (encoder × bridge × grounding × training data × tasks): **[Comparison Matrix](https://geofm.rupeshmediboyina.dev/matrix.html)**
 
 ### Contrastive (retrieval / zero-shot)
 
@@ -72,6 +83,7 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | GeoRSCLIP | 2023 | RS5M (5M pairs) | zero-shot cls, retrieval | [arXiv](https://arxiv.org/abs/2306.11300) |
 | RemoteCLIP | 2024 | RET-3+DET-10+SEG-4 (~165k) | zero-shot cls, retrieval | [arXiv](https://arxiv.org/abs/2306.11029) |
 | DOFA-CLIP | 2025 | GeoLangBind-2M | multi-sensor zero-shot cls, retrieval | [arXiv](https://arxiv.org/abs/2503.06312) |
+| LEO | 2026 | MS image-text pairs | multispectral zero-shot cls, open-vocab seg | [arXiv](https://arxiv.org/abs/2611.40970) |
 
 ### Instruction-tuned conversational
 
@@ -93,6 +105,7 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | SkyMoE | 2025 | multi-task corpora | cls, caption, VQA, grounding (MoE) | [arXiv](https://arxiv.org/abs/2512.02517) |
 | EarthVL | 2026 | understanding+generation corpus | caption, VQA, **text→image generation** | [arXiv](https://arxiv.org/abs/2601.02783) |
 | FUSE-RSVLM | 2025 | — | caption, VQA (multi-feature fusion vs visual forgetting) | [arXiv](https://arxiv.org/abs/2512.24022) |
+| HyperGPT | 2026 | HyperInstruct 100,918 QA | hyperspectral VQA and reasoning | [arXiv](https://arxiv.org/abs/2611.40521) |
 
 ### Region / visual-prompting
 
@@ -102,6 +115,7 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | EagleVision | 2025 | EVAttrs-95k | detection + object-attribute dialogue | [arXiv](https://arxiv.org/abs/2503.23330) |
 | EarthGPT-X | 2025 | multi-source prompt data | point/box prompting, region tasks (optical/SAR/IR) | [arXiv](https://arxiv.org/abs/2504.12795) |
 | DescribeEarth | 2025 | Geo-DLC | object-level detailed localized captions | [arXiv](https://arxiv.org/abs/2509.25654) |
+| Ground3 | 2026 | Ground3-160K | visual/text-reference grounding, optical+SAR | [arXiv](https://arxiv.org/abs/2612.11050) |
 
 ### Pixel-grounded / segmentation
 
@@ -118,6 +132,7 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | **TerraScope** | 2026 | Terra-CoT 1M (masks inside CoT) | pixel-grounded reasoning, optical+SAR, bi-temporal | [arXiv](https://arxiv.org/abs/2603.19039) · [project](https://shuyansy.github.io/terrascope/) |
 | GeoReason-Seg | 2026 | EarthReason, RRSIS-D | reasoning seg (keeps [SEG] tied to grounding) | [arXiv](https://arxiv.org/abs/2610.23416) · [code](https://github.com/Fanc0126/GeoReason) |
 | FloodVLM-Pix | 2026 | 131.2k flood patches | flood VQA + pixel flood seg | [arXiv](https://arxiv.org/abs/2610.23377) |
+| GeoBanana | 2026 | GeoBanana Corpus | masks, depth, localization by generation | [arXiv](https://arxiv.org/abs/2612.20380) |
 
 ### Temporal / change
 
@@ -127,6 +142,7 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | TEOChat | 2024 | TEOChatlas 554k | temporal QA, change, damage assessment | [arXiv](https://arxiv.org/abs/2410.06234) |
 | GeoLLaVA | 2024 | fMoW temporal pairs | temporal change QA (PEFT) | [arXiv](https://arxiv.org/abs/2410.19552) |
 | ViLaCD-R1 | 2025 | bi-temporal block tasks | SFT+RL semantic change detection + mask decoder | [arXiv](https://arxiv.org/abs/2512.23244) |
+| LOSCAR | 2026 | multi-dataset CD + captioning | change masks + change captions | [arXiv](https://arxiv.org/abs/2612.03848) |
 
 ### Reasoning / RL (the 2025–26 wave)
 
@@ -161,13 +177,21 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | TerraAgent | 2026 | demonstration-grounded multi-agent, long-context VQA | [arXiv](https://arxiv.org/abs/2610.12517) |
 | GeoScope | 2026 | program execution past the 'counting horizon' | [arXiv](https://arxiv.org/abs/2611.12699) |
 | DisasterAgent | 2026 | evidence-driven verifiable disaster reports | [arXiv](https://arxiv.org/abs/2611.13776) |
+| FOVIS | 2026 | foveated attention for UHR | [arXiv](https://arxiv.org/abs/2612.13625) · [code](https://github.com/kiki-zyq/FOVIS) |
+| GeoFocus | 2026 | attention-guided token reallocation (training-free) | [arXiv](https://arxiv.org/abs/2612.16608) |
+| FocusEarth | 2026 | region scoring + feature retention (training-free) | [arXiv](https://arxiv.org/abs/2611.36278) · [code](https://github.com/sun-wanghao/FocusEarth) |
+| LongEarth-Seek | 2026 | agentic evidence seeking over long time series | [arXiv](https://arxiv.org/abs/2611.38041) |
+| SkillEarth | 2026 | self-evolving tool-use skills | [arXiv](https://arxiv.org/abs/2611.15481) |
+| RemoteEvolver | 2026 | agent harness evolution | [arXiv](https://arxiv.org/abs/2611.27110) · [code](https://github.com/XuShengXianggg/RemoteEvolver) |
+| DIRA | 2026 | multi-agent annotation loop for mapping | [arXiv](https://arxiv.org/abs/2612.19155) · [code](https://github.com/microsoft/DIRA) |
+| GeoTENET | 2026 | plan–execute–review agent | [arXiv](https://arxiv.org/abs/2612.39907) · [code](https://github.com/mbzuai-oryx/GeoTENET) |
 
 ## Benchmarks
 
 | Benchmark | Year | Track | Measures | Paper |
 |---|---|---|---|---|
 | GEO-Bench | 2023 | Vision | 12 cls/seg tasks | [arXiv](https://arxiv.org/abs/2306.03831) |
-| GEO-Bench-2 | 2025 | Vision | capability groups, standard protocol | [HF](https://hf.co/papers/2511.15658) |
+| GEO-Bench-2 | 2025 | Vision | capability groups, standard protocol. Core leaders (25 Dec 2026, full fine-tuning): MS-ConvNeXt-XL (Satlyst), Clay-V1 ViT-B, ConvNeXt-XLarge (ImageNet) | [HF](https://hf.co/papers/2511.15658) · [leaderboard](https://huggingface.co/spaces/aialliance/GEO-Bench-2-Leaderboard) |
 | PANGAEA | 2024 | Vision | global dense tasks, frozen encoder | [arXiv](https://arxiv.org/abs/2412.04204) |
 | LHRS-Bench | 2024 | VLM | understanding/reasoning MC | [arXiv](https://arxiv.org/abs/2402.02544) |
 | VRSBench | 2024 | VLM | caption/VQA/grounding | [arXiv](https://arxiv.org/abs/2406.12384) |
@@ -189,6 +213,16 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | FairRSFM | 2026 | Vision | biome-group robustness (worst-group) | [arXiv](https://arxiv.org/abs/2610.05790) |
 | VHR-Bench | 2026 | Vision | GeoFM transfer to very-high-resolution imagery | [arXiv](https://arxiv.org/abs/2611.08003) |
 | RS-MLLM: domain-specific or general? | 2026 | VLM | capability boundaries of RS-MLLMs vs generalists | [arXiv](https://arxiv.org/abs/2607.20284) |
+| geo-eval-harness | 2026 | Vision | Controlled comparison of 100 GeoFMs and general vision models on 6 classification and 14 segmentation datasets | [arXiv](https://arxiv.org/abs/2611.33990) |
+| VegBench | 2026 | Vision | Fine-grained vegetation classification from expert field surveys: 43,227 surveys, 359 California alliances (ICLR 2027) | [arXiv](https://arxiv.org/abs/2612.40122) |
+| ARVA | 2026 | Vision | Geographic robustness of EO foundation models for agriculture under source-only, mixed and target-only labels | [arXiv](https://arxiv.org/abs/2612.35743) |
+| SciOVS | 2026 | VLM | Open-vocabulary segmentation for science: 6 domains, 24 datasets, 30 tasks, 7,072 queries | [arXiv](https://arxiv.org/abs/2612.03538) |
+| XLSAR-Bench | 2026 | VLM | Large-scene SAR understanding by MLLMs: 405 images averaging 7153×7153 px, ten tasks | [arXiv](https://arxiv.org/abs/2611.19364) |
+| RAVEN-Bench | 2026 | VLM | Paired EO–IR aerial video QA: 100 video pairs, 1,200 questions (NeurIPS 2026 D&B) | [arXiv](https://arxiv.org/abs/2611.18880) |
+| RSLiveBench-UAV | 2026 | VLM | Aerial spatial intelligence, refreshed with newly captured UAV imagery: 35,491 questions, 17 tasks | [arXiv](https://arxiv.org/abs/2611.14953) |
+| HelioBench | 2026 | VLM | Photovoltaic assessment on 6,374 Sentinel-2 images, 23 tasks (AAAI 2027) | [arXiv](https://arxiv.org/abs/2612.24001) |
+| UAV-MapVQA | 2026 | VLM | Grounding UAV image instances to vector-map entities: 336K questions, 8 tasks (ICLR 2027) | [arXiv](https://arxiv.org/abs/2612.38404) |
+| GloSAR-CDC | 2026 | VLM | SAR change detection and captioning: 10,898 Sentinel-1 pairs, 54,490 captions | [arXiv](https://arxiv.org/abs/2612.11056) |
 
 ## Datasets for VLM training
 
@@ -215,6 +249,9 @@ A curated, opinionated map of geospatial foundation models — both **pure-visio
 | Geo-PRM-2M | 2026 | ~2M process labels | entropy-guided MCTS + injected hallucinations ([arXiv](https://arxiv.org/abs/2603.09551)) |
 | MajorTOM:Elliot Pretrain | 2026 | 279,166 10 km tiles | multi-sensor, multi-temporal, picked by clustering AlphaEarth embeddings ([arXiv](https://arxiv.org/abs/2610.18624)) |
 | FloodVLM-Pix data | 2026 | 131.2k flood patches | language + pixel flood labels ([arXiv](https://arxiv.org/abs/2610.23377)) |
+| HeteroST-100M | 2026 | ~100M patches | eight EO sources, 0.5–30 m ([arXiv](https://arxiv.org/abs/2612.03257)) |
+| HyperInstruct | 2026 | 100,918 QA pairs | hyperspectral instructions ([arXiv](https://arxiv.org/abs/2611.40521)) |
+| Ground3-160K | 2026 | 160K+ reference–target samples | visual and text references, optical + SAR ([arXiv](https://arxiv.org/abs/2612.11050)) |
 
 ## Surveys & companion collections
 
@@ -234,6 +271,9 @@ Other lists worth following. This repo focuses on the GeoFM ↔ RS-VLM convergen
 | Vision-Language Modeling Meets Remote Sensing ([arXiv](https://arxiv.org/abs/2505.14361)) | survey | models, datasets, perspectives (2025) |
 | A Genealogy of Multi-Sensor Foundation Models in RS ([arXiv](https://arxiv.org/abs/2504.17177)) | survey | multi-sensor FM lineage |
 | Data-Driven Vision-Language Models for Remote Sensing ([arXiv](https://arxiv.org/abs/2610.31304)) | survey | data-centric view of RS-VLM adaptation (Oct 2026) |
+| Geospatial FMs and deep learning for climate resilience ([arXiv](https://arxiv.org/abs/2611.30198)) | survey | transfer, uncertainty, decision readiness (Nov 2026) |
+| From Change Detection to Change Understanding ([arXiv](https://arxiv.org/abs/2612.20919)) | survey | multisource change analysis (Dec 2026) |
+| Multimodal FMs for Natural Hazard Monitoring and Forecasting ([arXiv](https://arxiv.org/abs/2612.23292) · [project](https://github.com/HydroPML/HazardX)) | survey | hazard datasets, methods, benchmarks (IEEE GRSM) |
 
 ## Code, toolkits & evaluation
 
@@ -243,6 +283,7 @@ Other lists worth following. This repo focuses on the GeoFM ↔ RS-VLM convergen
 | [TerraTorch](https://github.com/torchgeo/terratorch) | fine-tuning toolkit for GeoFMs (Prithvi, TerraMind, Clay, DOFA…) |
 | [GEO-Bench](https://github.com/ServiceNow/geo-bench) | standard GeoFM classification/segmentation benchmark harness |
 | [PANGAEA](https://github.com/VMarsocci/pangaea-bench) | frozen-encoder dense-task benchmark for GeoFMs |
+| [geo-eval-harness](https://github.com/torchgeo/geo-eval-harness) | controlled GeoFM vs general-backbone comparisons |
 | [GEOBench-VLM](https://github.com/The-AI-Alliance/GEO-Bench-VLM) | geospatial VLM benchmark + eval code |
 | [XLRS-Bench](https://github.com/AI9Stars/XLRS-Bench) | ultra-high-res RS MLLM benchmark |
 | [VLMEvalKit](https://github.com/open-compass/VLMEvalKit) · [lmms-eval](https://github.com/EvolvingLMMs-Lab/lmms-eval) | general VLM eval harnesses (for the generalist baselines) |
@@ -260,7 +301,7 @@ Interactive walkthrough: **[Anatomy of an RS-VLM](https://geofm.rupeshmediboyina
 
 ## Open problems
 
-14 gaps tracked in [`04-next-gen/gap-map.md`](04-next-gen/gap-map.md) — headline items: no model dominates (G1), sensor-agnosticism vs performance (G2), CLIP-blind encoders in VLMs (G11), RGB-only VLM inputs (G12), resolution vs context window (G13). The convergence thesis: **a GeoFM-encoded, multi-sensor, pixel-grounded EO-native VLM does not exist yet.** TerraScope (2026) now combines pixel grounding, optical+SAR and bi-temporal reasoning, but it still uses a CLIP-class InternVL3 encoder and has no multispectral input. The open piece is narrower: **put a GeoFM encoder with band-aware input into that recipe** (G11+G12). Meanwhile MLRS (2026) argues the opposite: scale plus tool RL on a generalist VLM may be enough.
+14 gaps tracked in [`04-next-gen/gap-map.md`](04-next-gen/gap-map.md) — headline items: no model dominates (G1), sensor-agnosticism vs performance (G2), CLIP-blind encoders in VLMs (G11), RGB-only VLM inputs (G12), resolution vs context window (G13). The convergence thesis: **a GeoFM-encoded, multi-sensor, pixel-grounded EO-native VLM does not exist yet.** TerraScope (2026) now combines pixel grounding, optical+SAR and bi-temporal reasoning, but it still uses a CLIP-class InternVL3 encoder and has no multispectral input. The open piece is narrower: **put a GeoFM encoder with band-aware input into that recipe** (G11+G12). Meanwhile MLRS (2026) argues the opposite: scale plus tool RL on a generalist VLM may be enough. Late 2026 adds pieces, not the whole: LEO (multispectral VLM without an LLM) and HyperGPT (hyperspectral MLLM).
 
 ## Learning roadmap
 
