@@ -313,6 +313,7 @@ Interactive walkthrough: **[Anatomy of an RS-VLM](https://geofm.rupeshmediboyina
 ├── index.html            # Dashboard (landscape · roadmap · gaps · benchmarks)
 ├── anatomy.html          # Interactive RS-VLM pipeline explainer
 ├── matrix.html           # RS-VLM comparison matrix (three-slot breakdown)
+├── papers/               # Metadata the network is built from (full text stays local)
 ├── network.html          # Paper network (similar papers, domains, author teams)
 ├── _config.yml           # Publishes only the site pages
 ├── 01-roadmap/           # Learning roadmap
@@ -337,6 +338,18 @@ Not trained on geospatial data, but strong enough that every RS-VLM claim should
 | Gemma 3 / Pixtral / DeepSeek-VL2 | Efficient open baselines worth including in eval tables |
 
 Two standing lessons: (1) generalists inherit no EO physics — multispectral/SAR still requires RS-specific work (G12); (2) the gap on pure reasoning is shrinking every quarter, so RS-VLMs must justify themselves on grounding, sensors, and resolution, not conversation quality.
+
+## Refreshing the paper network
+
+After adding papers to the registry or this README:
+
+```bash
+pip install networkx numpy pypdf
+python scripts/fetch_papers.py   # new metadata and text, fresh citation counts
+python scripts/build_graph.py    # writes 03-registry/network.json
+```
+
+Paper text goes to `papers/text/`, which git ignores: most arXiv licences do not allow re-hosting it.
 
 ## Contributing
 

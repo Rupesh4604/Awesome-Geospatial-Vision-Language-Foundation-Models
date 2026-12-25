@@ -1,8 +1,7 @@
 """Builds 03-registry/network.json (papers, similarity links, domains, author teams) for network.html.
 
-Usage: python scripts/build_graph.py CACHE_DIR
-CACHE_DIR holds authors.json (arXiv title, authors, date, abstract), s2.json (Semantic Scholar
-citation count and reference ids) and tx/<arxiv id>.txt (paper text).
+Usage (repo root):  python scripts/fetch_papers.py   then   python scripts/build_graph.py
+Inputs live in papers/ (see fetch_papers.py). Needs networkx and numpy.
 """
 import collections
 import json
@@ -15,7 +14,9 @@ import unicodedata
 import networkx as nx
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-CACHE = pathlib.Path(sys.argv[1])
+CACHE = ROOT / "papers"
+if not any((CACHE / "text").glob("*.txt")):
+    sys.exit("No paper text in papers/text. Run: python scripts/fetch_papers.py")
 read = lambda p: p.read_text(encoding="utf-8")
 ARXIV = re.compile(r"(?:arxiv\.org/abs/|hf\.co/papers/)(\d{4}\.\d{4,5})")
 
@@ -126,7 +127,7 @@ for k, n in list(nodes.items()):
 
 text_count = 0
 for k, n in list(nodes.items()):
-    f = CACHE / "tx" / f"{k}.txt"
+    f = CACHE / "text" / f"{k}.txt"
     if n["kind"] == "author" or not f.exists():
         continue
     body = read(f).partition("\nLINKS ")[0]

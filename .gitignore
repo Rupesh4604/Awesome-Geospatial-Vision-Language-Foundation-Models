@@ -2,3 +2,6 @@ claude.md
 # local preview config (Claude Code)
 .claude/
 notes/
+# full paper text: downloaded by scripts/fetch_papers.py, not ours to re-host
+papers/text/
+__pycache__/
